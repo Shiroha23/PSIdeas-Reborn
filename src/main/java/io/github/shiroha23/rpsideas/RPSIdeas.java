@@ -33,7 +33,7 @@ public final class RPSIdeas {
         ModRegistries.register(modBus);
         ComponentEvents.registerPsiListeners();
         io.github.shiroha23.rpsideas.item.FlowGear.registerPsiListeners();
-        LOGGER.info("Random PSIdeas Reborn loading");
+        LOGGER.info("PSIdeas Reborn loading");
     }
 
     public static ResourceLocation id(String path) {

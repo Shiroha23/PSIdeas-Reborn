@@ -1,4 +1,4 @@
-# Random PSIdeas Reborn
+# PSIdeas Reborn
 
 [Random PSIdeas](https://github.com/Kamefrede/psitestaddon)（Kamefrede，1.12.2）移植到 Minecraft 1.21.1 NeoForge 的版本。
 
@@ -50,7 +50,7 @@
   - 乌金/象牙白流动外骨骼、生物传感器、集成战斗施法器、高斯脉冲手枪和子弹
 - [x] 阶段 5：Datagen、Patchouli 手册
   - 配方、组件分组、CAD 组件数据、标签由 Datagen 生成
-  - Psi 百科里新增“随机 PSI 点子”分类：17 个组件分组条目（每个组件一页展示）和 4 个物品条目，中英双语
+  - Psi 百科里新增“PSIdeas Reborn”分类：17 个组件分组条目（每个组件一页展示）和 4 个物品条目，中英双语
   - JEI：普通合成配方会自动显示；特殊配方（弹仓、着色器、升级等）暂无专门的 JEI 页面
 - [ ] 阶段 6：Botania 联动 —— 暂缓。Botania 1.21.1 目前只有 BlameJared 上的快照版（457-SNAPSHOT），Modrinth/CurseForge 上没有正式版；等正式版发布后再做（鼓、号角、魔力爆发、Blaster 机体、酿造）。
 

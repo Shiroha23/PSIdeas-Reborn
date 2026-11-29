@@ -69,6 +69,6 @@ public final class ModDatapackProvider extends DatapackBuiltinEntriesProvider {
 
     @Override
     public String getName() {
-        return "Random PSIdeas data pack registries";
+        return "PSIdeas Reborn data pack registries";
     }
 }
