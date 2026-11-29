@@ -95,6 +95,24 @@ neoForge {
             systemProperty 'rpsideas.visualTest', 'true'
         }
 
+        // Multiplayer test, started together by scripts/mp-test.sh: a dedicated server and a
+        // client that joins it and plays through the mod's features
+        mpServer {
+            server()
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('runs/mp-server')
+            programArgument '--nogui'
+            systemProperty 'rpsideas.mpTest', 'true'
+        }
+
+        mpClient {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('runs/mp-client')
+            systemProperty 'rpsideas.mpTest', 'true'
+            systemProperty 'rpsideas.mpPort', '25570'
+        }
+
         gameTestServer {
             type = 'gameTestServer'
             sourceSet = sourceSets.gametest

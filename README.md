@@ -48,9 +48,12 @@ Requires JDK 21.
 ./gradlew test                # unit tests
 ./gradlew runGameTestServer   # headless in-game tests (src/gametest)
 ./gradlew runVisualTest       # screenshots items, blocks and book pages to runs/visual/screenshots
+scripts/mp-test.sh            # dedicated server + a client that joins and plays through the mod (bash)
 ```
 
-GameTests, their structures and the visual test harness live in the `src/gametest` source set: the dev runs load it, the jar does not.
+GameTests, their structures, the visual test and the multiplayer test live in the `src/gametest` source set: the dev runs load it, the jar does not.
+
+The multiplayer test starts a dedicated server on a fresh world and a client that joins it. The client uses the CAD, Inline Caster, Gauss Rifle, Spell Magazine, keypad, CAD case, Psi-Cuffs and key with real inputs. Both sides check the results: server config sync, Psi sync, the configured Gauss Rifle cost, block and inventory state. It ends with a minute of casting and shooting while it watches the server tick time. Results go to `runs/mp-client/rpsideas_mp_results.txt`.
 
 Psi 1.21.1-110 comes from the Modrinth Maven (`maven.modrinth:psi:1.21.1-110-neoforge`), Patchouli and JEI from the BlameJared Maven.
 
