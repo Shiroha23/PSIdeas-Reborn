@@ -1,0 +1,31 @@
+{
+  "name": "psi.piecegroup.rpsideas.block_works",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/trick_plant.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.block_works.0"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_plant",
+      "text": "rpsideas.spellpiece.trick_plant.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_plant_sequence",
+      "text": "rpsideas.spellpiece.trick_plant_sequence.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_freeze_block",
+      "text": "rpsideas.spellpiece.trick_freeze_block.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_rotate_block",
+      "text": "rpsideas.spellpiece.trick_rotate_block.desc"
+    }
+  ]
+}

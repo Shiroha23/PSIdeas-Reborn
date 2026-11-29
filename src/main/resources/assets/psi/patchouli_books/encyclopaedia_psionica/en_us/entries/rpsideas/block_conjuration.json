@@ -1,0 +1,31 @@
+{
+  "name": "psi.piecegroup.rpsideas.block_conjuration",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/trick_conjure_ethereal_block.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.block_conjuration.0"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_conjure_ethereal_block",
+      "text": "rpsideas.spellpiece.trick_conjure_ethereal_block.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_conjure_ethereal_block_sequence",
+      "text": "rpsideas.spellpiece.trick_conjure_ethereal_block_sequence.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_conjure_gravity",
+      "text": "rpsideas.spellpiece.trick_conjure_gravity.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_conjure_gravity_sequence",
+      "text": "rpsideas.spellpiece.trick_conjure_gravity_sequence.desc"
+    }
+  ]
+}

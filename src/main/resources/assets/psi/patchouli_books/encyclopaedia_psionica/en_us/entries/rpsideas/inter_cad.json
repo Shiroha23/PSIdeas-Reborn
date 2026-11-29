@@ -1,0 +1,25 @@
+{
+  "name": "psi.piecegroup.rpsideas.inter_cad",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/trick_num_broadcast.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.inter_cad.0"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.inter_cad.1"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_num_broadcast",
+      "text": "rpsideas.spellpiece.trick_num_broadcast.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:selector_transmission",
+      "text": "rpsideas.spellpiece.selector_transmission.desc"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "name": "psi.piecegroup.rpsideas.radix_numerics",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/operator_bitwise_not.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.radix_numerics.0"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.radix_numerics.1"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.radix_numerics.2"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.radix_numerics.3"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.radix_numerics.4"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.radix_numerics.5"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_bitwise_not",
+      "text": "rpsideas.spellpiece.operator_bitwise_not.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_bitwise_and",
+      "text": "rpsideas.spellpiece.operator_bitwise_and.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_bitwise_or",
+      "text": "rpsideas.spellpiece.operator_bitwise_or.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_bitwise_xor",
+      "text": "rpsideas.spellpiece.operator_bitwise_xor.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_bitwise_shl",
+      "text": "rpsideas.spellpiece.operator_bitwise_shl.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_bitwise_shr",
+      "text": "rpsideas.spellpiece.operator_bitwise_shr.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_bitwise_logic_shr",
+      "text": "rpsideas.spellpiece.operator_bitwise_logic_shr.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_visualize_number",
+      "text": "rpsideas.spellpiece.operator_visualize_number.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_swizzle",
+      "text": "rpsideas.spellpiece.operator_swizzle.desc"
+    }
+  ]
+}

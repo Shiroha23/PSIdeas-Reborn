@@ -1,0 +1,43 @@
+{
+  "name": "rpsideas.book.entry.gear",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:ebony_pickaxe",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.entry.gear.0"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:psimetal_hoe"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:psimetal_shears"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:psimetal_rod"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:psimetal_shield"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:biotic_sensor"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:battlecaster"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:gauss_rifle"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:gauss_bullet"
+    }
+  ]
+}

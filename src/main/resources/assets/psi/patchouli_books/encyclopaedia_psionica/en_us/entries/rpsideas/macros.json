@@ -1,0 +1,54 @@
+{
+  "name": "psi.piecegroup.rpsideas.macros",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/macro_caster_raycast.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.macros.0"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.macros.1"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.macros.2"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:macro_caster_raycast",
+      "text": "rpsideas.spellpiece.macro_caster_raycast.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:macro_caster_raycast_axis",
+      "text": "rpsideas.spellpiece.macro_caster_raycast_axis.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:macro_caster_strong_raycast",
+      "text": "rpsideas.spellpiece.macro_caster_strong_raycast.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:macro_caster_strong_raycast_axis",
+      "text": "rpsideas.spellpiece.macro_caster_strong_raycast_axis.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:macro_caster_weak_raycast",
+      "text": "rpsideas.spellpiece.macro_caster_weak_raycast.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:macro_caster_weak_raycast_axis",
+      "text": "rpsideas.spellpiece.macro_caster_weak_raycast_axis.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:macro_defaulted_vector",
+      "text": "rpsideas.spellpiece.macro_defaulted_vector.desc"
+    }
+  ]
+}

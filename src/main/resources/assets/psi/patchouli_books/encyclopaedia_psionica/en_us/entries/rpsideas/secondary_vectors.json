@@ -1,0 +1,53 @@
+{
+  "name": "psi.piecegroup.rpsideas.secondary_vectors",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/vector_fallback.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.secondary_vectors.0"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.secondary_vectors.1"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.secondary_vectors.2"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.secondary_vectors.3"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:vector_fallback",
+      "text": "rpsideas.spellpiece.vector_fallback.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:strong_vector_raycast",
+      "text": "rpsideas.spellpiece.strong_vector_raycast.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:strong_vector_raycast_axis",
+      "text": "rpsideas.spellpiece.strong_vector_raycast_axis.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_weak_raycast",
+      "text": "rpsideas.spellpiece.operator_weak_raycast.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_weak_raycast_axis",
+      "text": "rpsideas.spellpiece.operator_weak_raycast_axis.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:vector_suppress",
+      "text": "rpsideas.spellpiece.vector_suppress.desc"
+    }
+  ]
+}

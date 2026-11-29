@@ -1,0 +1,41 @@
+{
+  "name": "psi.piecegroup.rpsideas.entity_queries",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/selector_empty_list.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.entity_queries.0"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:selector_empty_list",
+      "text": "rpsideas.spellpiece.selector_empty_list.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:selector_list_filter",
+      "text": "rpsideas.spellpiece.selector_list_filter.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:selector_visible_entities",
+      "text": "rpsideas.spellpiece.selector_visible_entities.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:selector_affected_by_potions",
+      "text": "rpsideas.spellpiece.selector_affected_by_potions.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_is_visible",
+      "text": "rpsideas.spellpiece.operator_is_visible.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_max_entity_health",
+      "text": "rpsideas.spellpiece.operator_max_entity_health.desc"
+    }
+  ]
+}

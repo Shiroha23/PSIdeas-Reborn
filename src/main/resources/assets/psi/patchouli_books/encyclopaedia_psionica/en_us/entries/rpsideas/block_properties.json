@@ -1,0 +1,51 @@
+{
+  "name": "psi.piecegroup.rpsideas.block_properties",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/operator_stored_energy.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.block_properties.0"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_stored_energy",
+      "text": "rpsideas.spellpiece.operator_stored_energy.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_max_energy_stored",
+      "text": "rpsideas.spellpiece.operator_max_energy_stored.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_max_input",
+      "text": "rpsideas.spellpiece.operator_max_input.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_max_output",
+      "text": "rpsideas.spellpiece.operator_max_output.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_can_receive_energy",
+      "text": "rpsideas.spellpiece.operator_can_receive_energy.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_can_extract_energy",
+      "text": "rpsideas.spellpiece.operator_can_extract_energy.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_get_damage",
+      "text": "rpsideas.spellpiece.operator_get_damage.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_vector_ruler_origin",
+      "text": "rpsideas.spellpiece.operator_vector_ruler_origin.desc"
+    }
+  ]
+}

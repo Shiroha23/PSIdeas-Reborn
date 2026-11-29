@@ -1,0 +1,39 @@
+{
+  "name": "psi.piecegroup.rpsideas.advanced_loopcast_control",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/selector_number_charges.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.advanced_loopcast_control.0"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.advanced_loopcast_control.1"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.advanced_loopcast_control.2"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:selector_number_charges",
+      "text": "rpsideas.spellpiece.selector_number_charges.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_supress_next_trick",
+      "text": "rpsideas.spellpiece.trick_supress_next_trick.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_slot_match",
+      "text": "rpsideas.spellpiece.trick_slot_match.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:selector_keypad",
+      "text": "rpsideas.spellpiece.selector_keypad.desc"
+    }
+  ]
+}

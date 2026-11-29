@@ -1,0 +1,21 @@
+{
+  "name": "psi.piecegroup.rpsideas.trigonometry",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/operator_to_degrees.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.trigonometry.0"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_to_degrees",
+      "text": "rpsideas.spellpiece.operator_to_degrees.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_to_radians",
+      "text": "rpsideas.spellpiece.operator_to_radians.desc"
+    }
+  ]
+}

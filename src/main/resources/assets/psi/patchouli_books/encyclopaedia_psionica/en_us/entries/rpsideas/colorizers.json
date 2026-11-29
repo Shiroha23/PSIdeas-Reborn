@@ -1,0 +1,15 @@
+{
+  "name": "rpsideas.book.entry.colorizers",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:liquid_colorizer",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.entry.colorizers.0"
+    },
+    {
+      "type": "crafting",
+      "recipe": "rpsideas:liquid_colorizer"
+    }
+  ]
+}

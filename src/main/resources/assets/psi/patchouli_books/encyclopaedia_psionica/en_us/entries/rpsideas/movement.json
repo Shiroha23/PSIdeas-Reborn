@@ -1,0 +1,21 @@
+{
+  "name": "psi.piecegroup.rpsideas.movement",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/trick_open_elytra.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.movement.0"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_open_elytra",
+      "text": "rpsideas.spellpiece.trick_open_elytra.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_close_elytra",
+      "text": "rpsideas.spellpiece.trick_close_elytra.desc"
+    }
+  ]
+}

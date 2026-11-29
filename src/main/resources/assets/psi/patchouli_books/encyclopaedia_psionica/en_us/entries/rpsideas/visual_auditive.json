@@ -1,0 +1,46 @@
+{
+  "name": "psi.piecegroup.rpsideas.visual_auditive",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/trick_conjure_text.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.visual_auditive.0"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.visual_auditive.1"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.visual_auditive.2"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.visual_auditive.3"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.visual_auditive.4"
+    },
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.visual_auditive.5"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_conjure_text",
+      "text": "rpsideas.spellpiece.trick_conjure_text.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_firework",
+      "text": "rpsideas.spellpiece.trick_firework.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_silence",
+      "text": "rpsideas.spellpiece.trick_silence.desc"
+    }
+  ]
+}

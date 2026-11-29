@@ -1,0 +1,56 @@
+{
+  "name": "psi.piecegroup.rpsideas.string_operations",
+  "category": "psi:rpsideas",
+  "icon": "rpsideas:textures/spell/operator_get_comment.png",
+  "pages": [
+    {
+      "type": "text",
+      "text": "rpsideas.book.page.string_operations.0"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_get_comment",
+      "text": "rpsideas.spellpiece.operator_get_comment.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_get_comment_number",
+      "text": "rpsideas.spellpiece.operator_get_comment_number.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_evaluate_comment",
+      "text": "rpsideas.spellpiece.operator_evaluate_comment.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_comment_format",
+      "text": "rpsideas.spellpiece.operator_comment_format.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_string_concatenate",
+      "text": "rpsideas.spellpiece.operator_string_concatenate.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_string_join",
+      "text": "rpsideas.spellpiece.operator_string_join.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:operator_get_sign_text",
+      "text": "rpsideas.spellpiece.operator_get_sign_text.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_labeled_debug",
+      "text": "rpsideas.spellpiece.trick_labeled_debug.desc"
+    },
+    {
+      "type": "psi:spellpiece_spotlight",
+      "spellpiece": "rpsideas:trick_labeled_channeled_debug",
+      "text": "rpsideas.spellpiece.trick_labeled_channeled_debug.desc"
+    }
+  ]
+}
