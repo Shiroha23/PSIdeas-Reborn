@@ -1,0 +1,10 @@
+{
+  "main": "rpsideas:selector_empty_list",
+  "pieces": [
+    "rpsideas:selector_list_filter",
+    "rpsideas:selector_visible_entities",
+    "rpsideas:selector_affected_by_potions",
+    "rpsideas:operator_is_visible",
+    "rpsideas:operator_max_entity_health"
+  ]
+}

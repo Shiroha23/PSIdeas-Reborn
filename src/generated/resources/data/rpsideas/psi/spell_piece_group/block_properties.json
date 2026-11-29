@@ -1,0 +1,12 @@
+{
+  "main": "rpsideas:operator_stored_energy",
+  "pieces": [
+    "rpsideas:operator_max_energy_stored",
+    "rpsideas:operator_max_input",
+    "rpsideas:operator_max_output",
+    "rpsideas:operator_can_receive_energy",
+    "rpsideas:operator_can_extract_energy",
+    "rpsideas:operator_get_damage",
+    "rpsideas:operator_vector_ruler_origin"
+  ]
+}

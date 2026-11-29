@@ -74,6 +74,12 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('runs/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
         data {
             data()
             gameDirectory = file('runs/data')
@@ -88,11 +94,32 @@ neoForge {
             sourceSet(sourceSets.main)
         }
     }
+
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
 }
 
 dependencies {
     implementation "maven.modrinth:psi:${psi_version}-neoforge"
     implementation "vazkii.patchouli:Patchouli:${patchouli_version}"
+
+    // Expression parser for Operator: Evaluate Comment, shipped inside the mod jar
+    jarJar(implementation("com.ezylang:EvalEx")) {
+        version {
+            strictly "[${evalex_version},4)"
+            prefer evalex_version
+        }
+    }
+    additionalRuntimeClasspath "com.ezylang:EvalEx:${evalex_version}"
+
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

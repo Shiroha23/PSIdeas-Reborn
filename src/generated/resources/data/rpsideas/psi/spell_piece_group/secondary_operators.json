@@ -1,0 +1,8 @@
+{
+  "main": "rpsideas:operator_truncate",
+  "pieces": [
+    "rpsideas:operator_distance_from_ground",
+    "rpsideas:selector_eidos_timestamp",
+    "rpsideas:in_out_connector"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "main": "rpsideas:operator_get_comment",
+  "pieces": [
+    "rpsideas:operator_get_comment_number",
+    "rpsideas:operator_evaluate_comment",
+    "rpsideas:operator_comment_format",
+    "rpsideas:operator_string_concatenate",
+    "rpsideas:operator_string_join",
+    "rpsideas:operator_get_sign_text"
+  ]
+}

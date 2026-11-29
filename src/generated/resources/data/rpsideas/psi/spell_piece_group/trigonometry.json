@@ -1,0 +1,6 @@
+{
+  "main": "rpsideas:operator_to_degrees",
+  "pieces": [
+    "rpsideas:operator_to_radians"
+  ]
+}

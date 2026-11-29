@@ -1,0 +1,10 @@
+{
+  "main": "rpsideas:vector_fallback",
+  "pieces": [
+    "rpsideas:strong_vector_raycast",
+    "rpsideas:strong_vector_raycast_axis",
+    "rpsideas:operator_weak_raycast",
+    "rpsideas:operator_weak_raycast_axis",
+    "rpsideas:vector_suppress"
+  ]
+}

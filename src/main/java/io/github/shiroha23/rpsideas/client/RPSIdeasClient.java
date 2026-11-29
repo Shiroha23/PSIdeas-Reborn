@@ -1,0 +1,29 @@
+package io.github.shiroha23.rpsideas.client;
+
+import io.github.shiroha23.rpsideas.RPSIdeas;
+import net.minecraft.client.resources.model.Material;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import vazkii.psi.api.ClientPsiAPI;
+import vazkii.psi.api.PsiAPI;
+
+@Mod(value = RPSIdeas.MOD_ID, dist = Dist.CLIENT)
+public final class RPSIdeasClient {
+
+    /** Spell pieces whose programmer texture is not {@code rpsideas:spell/<name>}. */
+    private static final DeferredRegister<Material> SPELL_PIECE_MATERIALS =
+            DeferredRegister.create(ClientPsiAPI.SPELL_PIECE_MATERIAL, RPSIdeas.MOD_ID);
+
+    static {
+        // Drawn like Psi's own connector, as in the original mod
+        SPELL_PIECE_MATERIALS.register("in_out_connector",
+                () -> new Material(InventoryMenu.BLOCK_ATLAS, PsiAPI.location("spell/connector")));
+    }
+
+    public RPSIdeasClient(IEventBus modBus) {
+        SPELL_PIECE_MATERIALS.register(modBus);
+    }
+}

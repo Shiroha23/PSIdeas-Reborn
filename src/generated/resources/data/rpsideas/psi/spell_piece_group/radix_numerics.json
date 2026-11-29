@@ -1,0 +1,13 @@
+{
+  "main": "rpsideas:operator_bitwise_not",
+  "pieces": [
+    "rpsideas:operator_bitwise_and",
+    "rpsideas:operator_bitwise_or",
+    "rpsideas:operator_bitwise_xor",
+    "rpsideas:operator_bitwise_shl",
+    "rpsideas:operator_bitwise_shr",
+    "rpsideas:operator_bitwise_logic_shr",
+    "rpsideas:operator_visualize_number",
+    "rpsideas:operator_swizzle"
+  ]
+}

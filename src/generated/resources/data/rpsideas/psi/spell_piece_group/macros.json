@@ -1,0 +1,11 @@
+{
+  "main": "rpsideas:macro_caster_raycast",
+  "pieces": [
+    "rpsideas:macro_caster_raycast_axis",
+    "rpsideas:macro_caster_strong_raycast",
+    "rpsideas:macro_caster_strong_raycast_axis",
+    "rpsideas:macro_caster_weak_raycast",
+    "rpsideas:macro_caster_weak_raycast_axis",
+    "rpsideas:macro_defaulted_vector"
+  ]
+}

@@ -2,6 +2,7 @@ package io.github.shiroha23.rpsideas;
 
 import com.mojang.logging.LogUtils;
 import io.github.shiroha23.rpsideas.registry.ModRegistries;
+import io.github.shiroha23.rpsideas.spell.ModSpellPieces;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -15,6 +16,7 @@ public final class RPSIdeas {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public RPSIdeas(IEventBus modBus, ModContainer container) {
+        ModSpellPieces.init();
         ModRegistries.register(modBus);
         LOGGER.info("Random PSIdeas Reborn loading");
     }

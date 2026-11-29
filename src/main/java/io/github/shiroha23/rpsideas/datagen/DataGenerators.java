@@ -17,8 +17,8 @@ public final class DataGenerators {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
 
-        generator.addProvider(event.includeClient(), new ModLanguageProvider(output, "en_us"));
-        generator.addProvider(event.includeClient(), new ModLanguageProvider(output, "zh_cn"));
-        // Phase 5: models, recipes, loot tables, tags, Psi spell piece groups.
+        // Language files are hand-maintained in src/main/resources/assets/rpsideas/lang.
+        generator.addProvider(event.includeServer(), new ModDatapackProvider(output, event.getLookupProvider()));
+        // Later phases: models, recipes, loot tables, tags.
     }
 }

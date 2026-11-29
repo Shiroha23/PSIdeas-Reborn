@@ -20,14 +20,36 @@
 ./gradlew build        # 构建
 ./gradlew runClient    # 启动开发客户端
 ./gradlew runServer    # 启动开发服务端
-./gradlew runData      # 生成数据到 src/generated/resources
+./gradlew runData      # 生成数据到 src/generated/resources（法术组件分组）
+./gradlew test         # 单元测试（表达式、进制解析、数字重组）
+./gradlew runGameTestServer  # 游戏内测试：在真实 Psi 环境里执行法术组件
 ```
 
 ## 结构
 
 - `io.github.shiroha23.rpsideas.RPSIdeas`：主类，mod id `rpsideas`
 - `registry/ModRegistries`：所有 `DeferredRegister`，包括 Psi 法术组件（`PsiAPI.SPELL_PIECE_REGISTRY_TYPE_KEY`）
-- `datagen/`：Datagen 入口，目前只有语言文件
+- `spell/ModSpellPieces`：所有法术组件的注册和分组（组件名沿用原模组，翻译和纹理可以直接复用）
+- `spell/base`：参数名、错误信息、通用辅助方法、强/弱射线
+- `datagen/`：生成 Psi 的法术组件分组（`data/rpsideas/psi/spell_piece_group`）
+- `gametest/`：游戏内测试
+- 语言文件手工维护在 `src/main/resources/assets/rpsideas/lang`
+
+## 移植进度
+
+- [x] 阶段 0：项目骨架
+- [x] 阶段 1：纯逻辑组件（50 个：位运算、数学、字符串与注释、强/弱射线、宏、实体查询、FE 能量）
+- [ ] 阶段 2：效果、网络、召唤类方块和对应戏法
+- [ ] 阶段 3：CAD 组件物品
+- [ ] 阶段 4：Flow 工具、外骨骼、鞘翅等
+- [ ] 阶段 5：Datagen、Patchouli 手册、JEI
+- [ ] 阶段 6：Botania 联动
+
+### 与原模组的差异
+
+- 已被 Psi 官方收录的组件（τ 常量、列表运算、方块属性、实体血量等）不再重复注册。
+- “计算注释”改用 EvalEx 3。EvalEx 3 不支持 `a and b` 这类单词运算符，位运算改成函数：`BITAND`、`BITOR`、`BITXOR`、`SHL`、`SHR`、`BITNOT`。
+- 修正了原模组中“字符串拼接”和“字符串连接”两个描述写反的问题。
 
 ## 鸣谢
 
