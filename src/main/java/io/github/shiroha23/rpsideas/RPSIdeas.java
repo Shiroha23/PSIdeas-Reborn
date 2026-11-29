@@ -1,0 +1,25 @@
+package io.github.shiroha23.rpsideas;
+
+import com.mojang.logging.LogUtils;
+import io.github.shiroha23.rpsideas.registry.ModRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import org.slf4j.Logger;
+
+@Mod(RPSIdeas.MOD_ID)
+public final class RPSIdeas {
+
+    public static final String MOD_ID = "rpsideas";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public RPSIdeas(IEventBus modBus, ModContainer container) {
+        ModRegistries.register(modBus);
+        LOGGER.info("Random PSIdeas Reborn loading");
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+}

@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+out/
+runs/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+bin/
+.classpath
+.project
+.settings/
+
+# Datagen cache
+src/generated/resources/.cache/
+
+# OS
+Thumbs.db
+.DS_Store
