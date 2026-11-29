@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "tag": "c:gems/psigem"
+    },
+    "M": {
+      "tag": "c:ingots/psimetal"
+    },
+    "S": {
+      "item": "rpsideas:wide_socket"
+    }
+  },
+  "pattern": [
+    "MMG",
+    "MS "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:inline_caster"
+  }
+}

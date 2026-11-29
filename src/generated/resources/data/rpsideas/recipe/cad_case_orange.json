@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "rpsideas:cad_case",
+  "key": {
+    "B": {
+      "item": "minecraft:black_wool"
+    },
+    "G": {
+      "tag": "c:gems/psigem"
+    },
+    "M": {
+      "tag": "c:ingots/psimetal"
+    },
+    "W": {
+      "item": "minecraft:orange_wool"
+    }
+  },
+  "pattern": [
+    " B ",
+    "GWG",
+    "MMM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:cad_case_orange"
+  }
+}

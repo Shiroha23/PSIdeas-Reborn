@@ -1,0 +1,6 @@
+{
+  "parent": "rpsideas:block/cad_case_open",
+  "textures": {
+    "padding": "minecraft:block/blue_wool"
+  }
+}

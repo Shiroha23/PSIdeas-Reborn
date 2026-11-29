@@ -133,6 +133,7 @@ public final class ModSpellPieces {
         main(ADVANCED_LOOPCAST_CONTROL, "selector_number_charges", PieceSelectors.NumberCharges.class);
         piece(ADVANCED_LOOPCAST_CONTROL, "trick_supress_next_trick", PieceMiscTricks.SuppressNextTrick.class);
         piece(ADVANCED_LOOPCAST_CONTROL, "trick_slot_match", PieceMiscTricks.SlotMatch.class);
+        piece(ADVANCED_LOOPCAST_CONTROL, "selector_keypad", PieceSelectors.KeypadDigit.class);
 
         // Block conjuration
         main(BLOCK_CONJURATION, "trick_conjure_ethereal_block", PieceConjureTricks.Ethereal.class);

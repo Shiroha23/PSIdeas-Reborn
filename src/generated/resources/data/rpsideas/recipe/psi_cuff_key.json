@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": {
+      "item": "psi:psidust"
+    },
+    "I": {
+      "tag": "c:ingots/ivory_psimetal"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "IDI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:psi_cuff_key"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "D": {
+      "item": "psi:psidust"
+    },
+    "E": {
+      "tag": "c:ingots/ebony_psimetal"
+    }
+  },
+  "pattern": [
+    " E ",
+    "BDB",
+    " E "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:psi_cuffs"
+  }
+}

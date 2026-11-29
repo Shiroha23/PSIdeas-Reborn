@@ -139,6 +139,28 @@ public final class PieceSelectors {
         }
     }
 
+    /** The digit set with the Keypad (0-9). */
+    public static class KeypadDigit extends PieceSelector {
+
+        public KeypadDigit(Spell spell) {
+            super(spell);
+        }
+
+        @Override
+        public Object execute(SpellContext context) throws SpellRuntimeException {
+            var data = vazkii.psi.common.core.handler.PlayerDataHandler.get(context.caster).getCustomData();
+            if (!data.contains(io.github.shiroha23.rpsideas.item.RPSTools.TAG_KEYPAD)) {
+                throw new SpellRuntimeException(RPSErrors.NO_DIGIT);
+            }
+            return (double) data.getInt(io.github.shiroha23.rpsideas.item.RPSTools.TAG_KEYPAD);
+        }
+
+        @Override
+        public Class<?> getEvaluationType() {
+            return Double.class;
+        }
+    }
+
     /** World game time in ticks. */
     public static class EidosTimestamp extends PieceSelector {
 

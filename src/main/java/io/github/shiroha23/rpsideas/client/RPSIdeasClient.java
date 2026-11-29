@@ -45,5 +45,6 @@ public final class RPSIdeasClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         // Hail is drawn with particles only
         event.registerEntityRenderer(ModEntities.HAIL.get(), NoopRenderer::new);
+        event.registerBlockEntityRenderer(io.github.shiroha23.rpsideas.registry.ModBlocks.CAD_CASE_ENTITY.get(), CadCaseRenderer::new);
     }
 }

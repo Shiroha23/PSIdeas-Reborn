@@ -79,6 +79,12 @@ public final class ComponentEvents {
     private static void onPreCast(PreSpellCastEvent event) {
         ItemStack cad = event.getCad();
         Player player = event.getPlayer();
+        if (RPSTools.isCuffed(player)) {
+            event.setCancellationMessage("rpsideas.cancellation.cuffed");
+            event.setCooldown(40);
+            event.setCanceled(true);
+            return;
+        }
         if (has(cad, EnumCADComponent.ASSEMBLY, ModItems.OVERCLOCKED_CAD_ASSEMBLY.get())) {
             event.setCooldown((int) (event.getCooldown() * 1.2));
         } else if (has(cad, EnumCADComponent.ASSEMBLY, ModItems.UNDERCLOCKED_CAD_ASSEMBLY.get())) {

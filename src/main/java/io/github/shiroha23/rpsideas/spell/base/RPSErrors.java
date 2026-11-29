@@ -14,6 +14,7 @@ public final class RPSErrors {
     public static final String TARGET_SELF = PREFIX + "target_self";
     public static final String TEXT = PREFIX + "text";
     public static final String NO_MESSAGE = PREFIX + "no_message";
+    public static final String NO_DIGIT = PREFIX + "nodigit";
 
     // Compilation
     public static final String NAN_COMMENT = PREFIX + "nan_comment";

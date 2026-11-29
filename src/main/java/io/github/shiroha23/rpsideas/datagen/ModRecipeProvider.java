@@ -2,6 +2,9 @@ package io.github.shiroha23.rpsideas.datagen;
 
 import io.github.shiroha23.rpsideas.RPSIdeas;
 import io.github.shiroha23.rpsideas.crafting.ColorizerRecipes;
+import io.github.shiroha23.rpsideas.crafting.ToolRecipes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.DyeColor;
 import io.github.shiroha23.rpsideas.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -71,8 +74,31 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('B', Items.WATER_BUCKET).define('D', psidust())
                 .unlockedBy("has_psidust", has(psidust())).save(out);
 
+        for (var entry : ModItems.CAD_CASES.entrySet()) {
+            shaped(entry.getValue().get(), " B ", "GWG", "MMM")
+                    .define('B', Items.BLACK_WOOL).define('W', wool(entry.getKey())).define('G', PSIGEM).define('M', PSIMETAL)
+                    .group("rpsideas:cad_case").unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
+        }
+        shaped(ModItems.INLINE_CASTER.get(), "MMG", "MS ")
+                .define('M', PSIMETAL).define('S', ModItems.WIDE_SOCKET.get()).define('G', PSIGEM)
+                .unlockedBy("has_socket", has(ModItems.WIDE_SOCKET.get())).save(out);
+        shaped(ModItems.KEYPAD.get(), " R ", "GBG", " E ")
+                .define('E', EBONY).define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('B', Items.STONE_BUTTON).unlockedBy("has_ebony", has(EBONY)).save(out);
+        shaped(ModItems.PSI_CUFFS.get(), " E ", "BDB", " E ")
+                .define('E', EBONY).define('D', psidust()).define('B', Items.IRON_BARS)
+                .unlockedBy("has_ebony", has(EBONY)).save(out);
+        shaped(ModItems.PSI_CUFF_KEY.get(), "PPP", "IDI")
+                .define('I', IVORY).define('D', psidust()).define('P', Items.PAPER)
+                .unlockedBy("has_ivory", has(IVORY)).save(out);
+        SpecialRecipeBuilder.special(ToolRecipes.Magazine::new).save(out, RPSIdeas.id("magazine").toString());
+        SpecialRecipeBuilder.special(ToolRecipes.AttachCuffKey::new).save(out, RPSIdeas.id("attach_cuff_key").toString());
         SpecialRecipeBuilder.special(ColorizerRecipes.Liquid::new).save(out, RPSIdeas.id("liquid_colorizer_inherit").toString());
         SpecialRecipeBuilder.special(ColorizerRecipes.Cyclic::new).save(out, RPSIdeas.id("cyclic_colorizer").toString());
+    }
+
+    private static ItemLike wool(DyeColor color) {
+        return BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(color.getSerializedName() + "_wool"));
     }
 
     private static ShapedRecipeBuilder shaped(ItemLike result, String... rows) {

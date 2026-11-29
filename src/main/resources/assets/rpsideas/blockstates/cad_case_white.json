@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=south,open=false": {
+      "model": "rpsideas:block/cad_case_closed_white"
+    },
+    "facing=south,open=true": {
+      "model": "rpsideas:block/cad_case_open_white"
+    },
+    "facing=north,open=false": {
+      "model": "rpsideas:block/cad_case_closed_white",
+      "y": 180
+    },
+    "facing=north,open=true": {
+      "model": "rpsideas:block/cad_case_open_white",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "rpsideas:block/cad_case_closed_white",
+      "y": 90
+    },
+    "facing=west,open=true": {
+      "model": "rpsideas:block/cad_case_open_white",
+      "y": 90
+    },
+    "facing=east,open=false": {
+      "model": "rpsideas:block/cad_case_closed_white",
+      "y": 270
+    },
+    "facing=east,open=true": {
+      "model": "rpsideas:block/cad_case_open_white",
+      "y": 270
+    }
+  }
+}
