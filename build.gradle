@@ -43,6 +43,7 @@ repositories {
         content {
             includeGroup 'vazkii.patchouli'
             includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev.config'
         }
     }
 }
@@ -113,6 +114,10 @@ dependencies {
         }
     }
     additionalRuntimeClasspath "com.ezylang:EvalEx:${evalex_version}"
+
+    // Only in the dev runs, for checking recipes and in-world info
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    localRuntime "maven.modrinth:jade:${jade_version}"
 
     testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
