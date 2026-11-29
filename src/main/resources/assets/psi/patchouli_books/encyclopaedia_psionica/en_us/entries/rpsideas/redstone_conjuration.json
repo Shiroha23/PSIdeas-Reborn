@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.redstone_conjuration",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/trick_pulsar.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:feature",
+      "feature": "psi_cuffs"
+    }
+  ],
   "type": "rpsideas:attach_cuff_key",
   "category": "misc"
 }

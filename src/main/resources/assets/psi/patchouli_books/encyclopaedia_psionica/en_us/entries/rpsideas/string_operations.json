@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.string_operations",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/operator_get_comment.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

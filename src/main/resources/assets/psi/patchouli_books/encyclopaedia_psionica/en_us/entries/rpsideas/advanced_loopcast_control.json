@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.advanced_loopcast_control",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/selector_number_charges.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

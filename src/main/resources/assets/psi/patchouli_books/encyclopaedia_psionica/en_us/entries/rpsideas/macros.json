@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.macros",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/macro_caster_raycast.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

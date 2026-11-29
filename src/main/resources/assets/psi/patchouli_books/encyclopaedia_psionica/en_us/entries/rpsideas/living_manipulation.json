@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.living_manipulation",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/trick_flashbang.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

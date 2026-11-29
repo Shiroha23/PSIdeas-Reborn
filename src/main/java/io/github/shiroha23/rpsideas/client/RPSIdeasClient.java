@@ -44,6 +44,7 @@ public final class RPSIdeasClient {
         modBus.addListener(RPSIdeasClient::registerRenderers);
         modBus.addListener(RPSIdeasClient::registerItemColors);
         modBus.addListener(RPSIdeasClient::clientSetup);
+        VisualTestHarness.installIfRequested();
     }
 
     /** Vanilla only adds the "cast" and "blocking" model predicates to its own rod and shield. */

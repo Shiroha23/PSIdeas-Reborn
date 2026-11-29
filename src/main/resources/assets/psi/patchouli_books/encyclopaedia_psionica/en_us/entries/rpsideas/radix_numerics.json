@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.radix_numerics",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/operator_bitwise_not.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

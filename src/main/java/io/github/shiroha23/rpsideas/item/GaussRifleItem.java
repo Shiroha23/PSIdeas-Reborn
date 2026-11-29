@@ -1,5 +1,6 @@
 package io.github.shiroha23.rpsideas.item;
 
+import io.github.shiroha23.rpsideas.config.RPSConfig;
 import io.github.shiroha23.rpsideas.entity.GaussPulseEntity;
 import io.github.shiroha23.rpsideas.registry.ModItems;
 import net.minecraft.ChatFormatting;
@@ -23,14 +24,12 @@ import java.util.List;
 
 /**
  * Gauss Rifle: fires a fast pulse that hurts and shocks. With a Gauss Bullet in the off hand (or
- * anywhere in the inventory) a shot costs 200 Psi and a bullet; without one it costs 625 Psi. If you
+ * anywhere in the inventory) a shot costs a bullet and some Psi, without one it costs more Psi (see the SERVER config). If you
  * do not have that much left, the shot is fired with your own blood: it hurts more but you are left
  * unable to regenerate for a while. Needs a CAD.
  */
 public class GaussRifleItem extends Item {
 
-    private static final int PSI_PER_BULLET_SHOT = 200;
-    private static final int PSI_PER_SHOT = 625;
 
     public GaussRifleItem(Properties properties) {
         super(properties);
@@ -63,12 +62,13 @@ public class GaussRifleItem extends Item {
 
         if (!level.isClientSide() && !player.isCreative()) {
             if (hasBullet) {
-                data.deductPsi(PSI_PER_BULLET_SHOT, 10, true);
+                data.deductPsi(RPSConfig.get(RPSConfig.SERVER.gaussBulletShotCost), 10, true);
                 ammo.shrink(1);
             } else {
                 int battery = ((ICAD) cad.getItem()).getStoredPsi(cad);
-                outOfPsi = data.getAvailablePsi() + battery < PSI_PER_SHOT;
-                data.deductPsi(PSI_PER_SHOT, cooldown + 10 + (outOfPsi ? 50 : 0), true);
+                int cost = RPSConfig.get(RPSConfig.SERVER.gaussShotCost);
+                outOfPsi = data.getAvailablePsi() + battery < cost;
+                data.deductPsi(cost, cooldown + 10 + (outOfPsi ? 50 : 0), true);
             }
         }
 

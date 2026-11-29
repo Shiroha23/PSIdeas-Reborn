@@ -2,6 +2,7 @@
   "name": "rpsideas.book.entry.gear",
   "category": "psi:rpsideas",
   "icon": "rpsideas:ebony_pickaxe",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

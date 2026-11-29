@@ -2,6 +2,7 @@
   "name": "rpsideas.book.entry.colorizers",
   "category": "psi:rpsideas",
   "icon": "rpsideas:liquid_colorizer",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

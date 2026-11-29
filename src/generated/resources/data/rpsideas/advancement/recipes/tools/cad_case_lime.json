@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:feature",
+      "feature": "cad_cases"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_psimetal": {

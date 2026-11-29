@@ -1,6 +1,7 @@
 package io.github.shiroha23.rpsideas.datagen;
 
 import io.github.shiroha23.rpsideas.RPSIdeas;
+import io.github.shiroha23.rpsideas.config.FeatureCondition;
 import io.github.shiroha23.rpsideas.crafting.ColorizerRecipes;
 import io.github.shiroha23.rpsideas.crafting.ToolRecipes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -40,6 +41,13 @@ public final class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput out) {
+        // Recipes of features that can be turned off in the STARTUP config
+        RecipeOutput cases = out.withConditions(new FeatureCondition("cad_cases"));
+        RecipeOutput magazine = out.withConditions(new FeatureCondition("spell_magazine"));
+        RecipeOutput caster = out.withConditions(new FeatureCondition("inline_caster"));
+        RecipeOutput cuffs = out.withConditions(new FeatureCondition("psi_cuffs"));
+        RecipeOutput flow = out.withConditions(new FeatureCondition("flow_gear"));
+        RecipeOutput gauss = out.withConditions(new FeatureCondition("gauss_rifle"));
         shaped(ModItems.WIDE_SOCKET.get(), " GI", "DI ", "I  ")
                 .define('I', Tags.Items.INGOTS_IRON).define('D', psidust()).define('G', Tags.Items.DUSTS_GLOWSTONE)
                 .unlockedBy("has_psidust", has(psidust())).save(out);
@@ -77,20 +85,20 @@ public final class ModRecipeProvider extends RecipeProvider {
         for (var entry : ModItems.CAD_CASES.entrySet()) {
             shaped(entry.getValue().get(), " B ", "GWG", "MMM")
                     .define('B', Items.BLACK_WOOL).define('W', wool(entry.getKey())).define('G', PSIGEM).define('M', PSIMETAL)
-                    .group("rpsideas:cad_case").unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
+                    .group("rpsideas:cad_case").unlockedBy("has_psimetal", has(PSIMETAL)).save(cases);
         }
         shaped(ModItems.INLINE_CASTER.get(), "MMG", "MS ")
                 .define('M', PSIMETAL).define('S', ModItems.WIDE_SOCKET.get()).define('G', PSIGEM)
-                .unlockedBy("has_socket", has(ModItems.WIDE_SOCKET.get())).save(out);
+                .unlockedBy("has_socket", has(ModItems.WIDE_SOCKET.get())).save(caster);
         shaped(ModItems.KEYPAD.get(), " R ", "GBG", " E ")
                 .define('E', EBONY).define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('B', Items.STONE_BUTTON).unlockedBy("has_ebony", has(EBONY)).save(out);
         shaped(ModItems.PSI_CUFFS.get(), " E ", "BDB", " E ")
                 .define('E', EBONY).define('D', psidust()).define('B', Items.IRON_BARS)
-                .unlockedBy("has_ebony", has(EBONY)).save(out);
+                .unlockedBy("has_ebony", has(EBONY)).save(cuffs);
         shaped(ModItems.PSI_CUFF_KEY.get(), "PPP", "IDI")
                 .define('I', IVORY).define('D', psidust()).define('P', Items.PAPER)
-                .unlockedBy("has_ivory", has(IVORY)).save(out);
+                .unlockedBy("has_ivory", has(IVORY)).save(cuffs);
         shaped(ModItems.PSIMETAL_HOE.get(), "DG", " I", " I")
                 .define('I', Tags.Items.INGOTS_IRON).define('D', PSIMETAL).define('G', PSIGEM)
                 .unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
@@ -109,15 +117,15 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
         shaped(ModItems.GAUSS_RIFLE.get(), "C  ", "IIP", "C I")
                 .define('I', Tags.Items.INGOTS_IRON).define('C', Tags.Items.INGOTS_COPPER).define('P', psidust())
-                .unlockedBy("has_psidust", has(psidust())).save(out);
+                .unlockedBy("has_psidust", has(psidust())).save(gauss);
         shaped(ModItems.GAUSS_BULLET.get(), "ICP").define('I', Tags.Items.INGOTS_IRON).define('C', Tags.Items.INGOTS_COPPER).define('P', psidust())
-                .unlockedBy("has_psidust", has(psidust())).save(out);
+                .unlockedBy("has_psidust", has(psidust())).save(gauss);
         SpecialRecipeBuilder.special(io.github.shiroha23.rpsideas.crafting.SocketTransferRecipe::new)
-                .save(out, RPSIdeas.id("socket_transfer").toString());
+                .save(flow, RPSIdeas.id("socket_transfer").toString());
         SpecialRecipeBuilder.special(io.github.shiroha23.rpsideas.item.FlowGear.AttachBattlecaster::new)
                 .save(out, RPSIdeas.id("attach_battlecaster").toString());
-        SpecialRecipeBuilder.special(ToolRecipes.Magazine::new).save(out, RPSIdeas.id("magazine").toString());
-        SpecialRecipeBuilder.special(ToolRecipes.AttachCuffKey::new).save(out, RPSIdeas.id("attach_cuff_key").toString());
+        SpecialRecipeBuilder.special(ToolRecipes.Magazine::new).save(magazine, RPSIdeas.id("magazine").toString());
+        SpecialRecipeBuilder.special(ToolRecipes.AttachCuffKey::new).save(cuffs, RPSIdeas.id("attach_cuff_key").toString());
         SpecialRecipeBuilder.special(ColorizerRecipes.Liquid::new).save(out, RPSIdeas.id("liquid_colorizer_inherit").toString());
         SpecialRecipeBuilder.special(ColorizerRecipes.Cyclic::new).save(out, RPSIdeas.id("cyclic_colorizer").toString());
     }

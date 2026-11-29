@@ -2,6 +2,7 @@
   "name": "rpsideas.book.entry.storage",
   "category": "psi:rpsideas",
   "icon": "rpsideas:cad_case_white",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

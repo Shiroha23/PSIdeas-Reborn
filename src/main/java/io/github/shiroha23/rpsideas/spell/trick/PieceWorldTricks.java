@@ -1,6 +1,7 @@
 package io.github.shiroha23.rpsideas.spell.trick;
 
 import io.github.shiroha23.rpsideas.RPSIdeas;
+import io.github.shiroha23.rpsideas.config.RPSConfig;
 import io.github.shiroha23.rpsideas.entity.HailEntity;
 import io.github.shiroha23.rpsideas.network.ModNetwork;
 import io.github.shiroha23.rpsideas.spell.base.RPSErrors;
@@ -105,7 +106,6 @@ public final class PieceWorldTricks {
     public static class ConjureText extends PieceTrick {
 
         private static final int MAX_LENGTH = 32;
-        private static final int MAX_TIME = 3600;
         private SpellParam<Vector3> position;
         private SpellParam<SpellParam.Any> text;
         private SpellParam<Number> time;
@@ -126,14 +126,14 @@ public final class PieceWorldTricks {
         public void addToMetadata(SpellMetadata meta) throws SpellCompilationException {
             super.addToMetadata(meta);
             double ticks = RPSSpellHelpers.ensurePositiveAndNonzero(this, time, 0);
-            meta.addStat(EnumSpellStat.POTENCY, (int) (Math.min(ticks, MAX_TIME) / 20));
+            meta.addStat(EnumSpellStat.POTENCY, (int) (Math.min(ticks, RPSConfig.get(RPSConfig.SERVER.conjuredTextMaxTicks)) / 20));
         }
 
         @Override
         public Object execute(SpellContext context) throws SpellRuntimeException {
             Vector3 pos = RPSSpellHelpers.getVector(this, context, position, true);
             String value = Objects.toString(getParamValue(context, text));
-            int ticks = (int) RPSSpellHelpers.getBoundedNumber(this, context, time, MAX_TIME);
+            int ticks = (int) RPSSpellHelpers.getBoundedNumber(this, context, time, RPSConfig.get(RPSConfig.SERVER.conjuredTextMaxTicks));
             if (value.length() > MAX_LENGTH) {
                 throw new SpellRuntimeException(RPSErrors.TEXT);
             }
@@ -216,8 +216,6 @@ public final class PieceWorldTricks {
     /** Muffles sounds around a position for everyone in the dimension. */
     public static class Silence extends PieceTrick {
 
-        private static final int MAX_RADIUS = 16;
-        private static final int MAX_TIME = 4800;
         private SpellParam<Number> volume;
         private SpellParam<Number> time;
         private SpellParam<Vector3> position;
@@ -244,7 +242,7 @@ public final class PieceWorldTricks {
             if (vol < 0 || vol > 1) {
                 throw new SpellCompilationException(RPSErrors.VOLUME, x, y);
             }
-            if (rad > MAX_RADIUS) {
+            if (rad > RPSConfig.get(RPSConfig.SERVER.silenceMaxRadius)) {
                 throw new SpellCompilationException(RPSErrors.RADIUS, x, y);
             }
         }
@@ -252,8 +250,8 @@ public final class PieceWorldTricks {
         @Override
         public Object execute(SpellContext context) throws SpellRuntimeException {
             float vol = (float) RPSSpellHelpers.getNumber(this, context, volume, 0);
-            int ticks = (int) Math.min(RPSSpellHelpers.getNumber(this, context, time, 400), MAX_TIME);
-            int rad = (int) Math.min(RPSSpellHelpers.getNumber(this, context, radius, 1), MAX_RADIUS);
+            int ticks = (int) Math.min(RPSSpellHelpers.getNumber(this, context, time, 400), RPSConfig.get(RPSConfig.SERVER.silenceMaxTicks));
+            int rad = (int) Math.min(RPSSpellHelpers.getNumber(this, context, radius, 1), RPSConfig.get(RPSConfig.SERVER.silenceMaxRadius));
             Vector3 pos = RPSSpellHelpers.getVector(this, context, position, true);
             if (context.caster.level() instanceof ServerLevel level) {
                 PacketDistributor.sendToPlayersInDimension(level,

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:feature",
+      "feature": "flow_gear"
+    }
+  ],
   "type": "rpsideas:socket_transfer",
   "category": "misc"
 }

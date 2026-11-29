@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:feature",
+      "feature": "psi_cuffs"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_ebony": {

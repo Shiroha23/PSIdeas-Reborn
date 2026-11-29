@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.movement",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/trick_open_elytra.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

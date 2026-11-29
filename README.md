@@ -1,79 +1,57 @@
 # PSIdeas Reborn
 
-[Random PSIdeas](https://github.com/Kamefrede/psitestaddon)（Kamefrede，1.12.2）移植到 Minecraft 1.21.1 NeoForge 的版本。
+A Minecraft **1.21.1 NeoForge** port of [Random PSIdeas](https://github.com/Kamefrede/psitestaddon) by Kamefrede and wiresegal, an add-on for Vazkii's [Psi](https://github.com/VazkiiMods/Psi).
 
-## 环境
+Requires NeoForge 21.1.207+ and Psi 1.21.1-110+ (with Patchouli). Mod id `rpsideas`.
 
-| 项 | 版本 |
+## Features
+
+| Content | Description |
 |---|---|
-| Minecraft | 1.21.1 |
-| NeoForge | 21.1.207+ |
-| Java | 21 |
-| Gradle / ModDevGradle | 9.3.1 / 2.0.148 |
-| Parchment | 2024.11.17 |
-| Psi | 1.21.1-110（Modrinth Maven，`maven.modrinth:psi`） |
-| Patchouli | 1.21.1-93-NEOFORGE（BlameJared Maven） |
+| ~80 spell pieces | Bitwise and radix math, strings and comments (incl. math expressions), strong/weak raycasts and caster macros, entity queries, Forge Energy queries, conjured blocks (ethereal, gravity, pulsar, pulsar light, crackling star), freezing, rotating, planting, flashbang, soothe/riot, hail, conjured text, firework, silence, clairvoyance, broadcast/receive, keypad digit and more. Pieces are sorted into 17 spell piece groups. |
+| Potion effects | Psionic Shock, Psionic Pulse, Unseeing, Flashbang, Toxic Psi, Intuition, plus brewable potions. |
+| CAD components | Wide Band Socket, three cores, four special assemblies (cooldown, Toxic Psi / Intuition stacking), three batteries (unstable, twinflow, shielded), liquid, cyclic and creative colorizers. Stats are Psi `cad_component` data, like Psi's own parts. |
+| CAD Case | 16 colours. Holds a CAD and a socketable item, opens by sneak-use or redstone, keeps its contents when broken. |
+| Spell Magazine | A spare set of bullets sized by the socket it is built with. Load it in the CAD Assembler, sneak-use to swap with your CAD. |
+| Inline Caster, Keypad, Psi-Cuffs | A pocket bullet that casts with your CAD; a 0-9 digit for spells; cuffs that stop a player from casting until the named key is used. |
+| Flow gear | Ebony and ivory tools (pickaxe, shovel, axe, sword, hoe, shears, rod) and exosuits, made from Psi's psimetal gear while keeping its bullets; psimetal hoe, shears, fishing rod and shield; Biotic Sensor; Integrated Battlecaster. |
+| Gauss Rifle | Fires disruptive pulses using Psi or Gauss Rounds. |
 
-## 常用命令
+### Differences from the original
+
+- Pieces and items Psi now ships itself are not added again (tau, list operations, block property operators, entity health, directional place block, night vision, play sound, trigger sensor, drained colorizer, psimetal plates).
+- Evaluate Comment uses EvalEx 3; bitwise operations are the functions `BITAND`, `BITOR`, `BITXOR`, `SHL`, `SHR`, `BITNOT`.
+- Psi now defines piece groups in data packs and a piece can only belong to one group, so pieces the original put into Psi's groups live in this mod's own groups.
+- Magazines and the Inline Caster are loaded in Psi's CAD Assembler; the keypad changes its digit with use / sneak-use.
+- Not ported: the Psi elytra and bracelet CAD (commented out in the original), the psi dampener (never registered), Botania compat (see below).
+- Not done yet: cuffs are not rendered on players.
+
+### Integrations
+
+- **Patchouli**: a "PSIdeas Reborn" category in Psi's Encyclopaedia Psionica, one entry per spell piece group plus item entries (English and Simplified Chinese).
+- **JEI**: crafting recipes show up automatically; the special recipes (magazine, colorizers, Flow upgrade, battlecaster) have no dedicated JEI pages yet.
+- **Botania**: not ported yet. Botania for 1.21.1 only has snapshot builds so far.
+
+## Configuration
+
+- `saves/<world>/serverconfig/rpsideas-server.toml` (synced to clients, no restart needed): Gauss Rifle Psi costs, the longest time conjured text stays, the largest radius and time of Trick: Silence.
+- `config/rpsideas-startup.toml` (restart needed, must match between server and clients): turn off CAD cases, the Spell Magazine, the Inline Caster, Psi-Cuffs, Flow gear or the Gauss Rifle. A disabled feature loses its recipes; the items still exist so worlds that contain them keep working.
+
+## Building
+
+Requires JDK 21.
 
 ```
-./gradlew build        # 构建
-./gradlew runClient    # 启动开发客户端
-./gradlew runServer    # 启动开发服务端
-./gradlew runData      # 生成数据到 src/generated/resources（法术组件分组）
-./gradlew test         # 单元测试（表达式、进制解析、数字重组）
-./gradlew runGameTestServer  # 游戏内测试：在真实 Psi 环境里执行法术组件
+./gradlew build               # jar in build/libs (rpsideas-<mc>-<version>.jar)
+./gradlew runClient           # dev client, with JEI and Jade loaded
+./gradlew runData             # regenerate src/generated/resources
+./gradlew test                # unit tests
+./gradlew runGameTestServer   # headless in-game tests (src/main/java/.../gametest)
+./gradlew runVisualTest       # screenshots items, blocks and book pages to runs/visual/screenshots
 ```
 
-## 结构
+Psi 1.21.1-110 comes from the Modrinth Maven (`maven.modrinth:psi:1.21.1-110-neoforge`), Patchouli and JEI from the BlameJared Maven.
 
-- `io.github.shiroha23.rpsideas.RPSIdeas`：主类，mod id `rpsideas`
-- `registry/ModRegistries`：所有 `DeferredRegister`，包括 Psi 法术组件（`PsiAPI.SPELL_PIECE_REGISTRY_TYPE_KEY`）
-- `spell/ModSpellPieces`：所有法术组件的注册和分组（组件名沿用原模组，翻译和纹理可以直接复用）
-- `spell/base`：参数名、错误信息、通用辅助方法、强/弱射线
-- `datagen/`：生成 Psi 的法术组件分组（`data/rpsideas/psi/spell_piece_group`）
-- `gametest/`：游戏内测试
-- 语言文件手工维护在 `src/main/resources/assets/rpsideas/lang`
+## License
 
-## 移植进度
-
-- [x] 阶段 0：项目骨架
-- [x] 阶段 1：纯逻辑组件（50 个：位运算、数学、字符串与注释、强/弱射线、宏、实体查询、FE 能量）
-- [x] 阶段 2：效果、网络、召唤类方块和对应戏法（30 个组件）
-  - 6 个药水效果和药水，5 种构筑方块
-  - 方块、实体、杂项戏法，冰雹实体，静音和千里眼的网络包
-- [x] 阶段 3：CAD 组件物品
-  - 14 个 CAD 组件（弹夹、3 种核心、4 种机体、3 种电池、3 种着色器），属性写在 Psi 的组件数据里
-  - 16 色 CAD 盒子、术式子弹弹仓、集成辅助演算机、键盘、Psi 手铐和钥匙
-- [x] 阶段 4：Flow 工具、外骨骼、高斯步枪等
-  - 乌金/象牙白流动工具（镐、锹、斧、剑、锄、剪刀、钓鱼竿）、Psi 金属锄/剪刀/钓鱼竿/盾牌、乌金盾牌
-  - 乌金/象牙白流动外骨骼、生物传感器、集成战斗施法器、高斯脉冲手枪和子弹
-- [x] 阶段 5：Datagen、Patchouli 手册
-  - 配方、组件分组、CAD 组件数据、标签由 Datagen 生成
-  - Psi 百科里新增“PSIdeas Reborn”分类：17 个组件分组条目（每个组件一页展示）和 4 个物品条目，中英双语
-  - JEI：普通合成配方会自动显示；特殊配方（弹仓、着色器、升级等）暂无专门的 JEI 页面
-- [ ] 阶段 6：Botania 联动 —— 暂缓。Botania 1.21.1 目前只有 BlameJared 上的快照版（457-SNAPSHOT），Modrinth/CurseForge 上没有正式版；等正式版发布后再做（鼓、号角、魔力爆发、Blaster 机体、酿造）。
-
-### 与原模组的差异
-
-- 已被 Psi 官方收录的组件（τ 常量、列表运算、方块属性、实体血量等）不再重复注册。
-- “计算注释”改用 EvalEx 3。EvalEx 3 不支持 `a and b` 这类单词运算符，位运算改成函数：`BITAND`、`BITOR`、`BITXOR`、`SHL`、`SHR`、`BITNOT`。
-- 修正了原模组中“字符串拼接”和“字符串连接”两个描述写反的问题。
-- 构筑文字改用原版文字展示实体，烟花改用原版烟花火箭，不再需要自定义实体和渲染器。
-- “播放音效”已被 Psi 收录。
-- “耗尽着色器”已被 Psi 收录（Psi 的空着色器）。
-- 四种特殊机体做出来的 CAD 外观沿用 Psi 的象牙白/乌金 CAD 模型（Psi 110 的 CAD 模型格式变了，原模组的模型不能直接用）。
-- 弹仓和集成辅助演算机在 Psi 的 CAD 组装台里装填子弹，不再有单独的界面。
-- 键盘改为右键直接增减数字（原模组需要配合自定义按键）。
-- 手铐暂时没有戴在玩家身上的渲染。
-- 流动工具的发光层改为显示本地玩家 CAD 的颜色（原模组按持有者存进物品）。
-- Psi 鞘翅、腕带 CAD 在原模组里就是注释掉的，没有移植；触发传感器已被 Psi 收录。
-- 高斯步枪的音效改用 Psi 自带的施法/编译错误音效。
-- 彩色 Psi 金属板已被 Psi 收录（Psi 自带黑白两种及发光版本），不再移植。
-- 液态着色器直接用原版染色配方上色（加入了 `#minecraft:dyeable` 标签）。
-- “定向放置方块”和“夜视”已被 Psi 收录（Psi 的放置方块戏法现在带方向参数），不再重复注册。
-- 原模组把部分组件放进 Psi 自带的分组；Psi 改成数据包分组后一个组件只能属于一组，这些组件放进了本模组自己的同名分组。
-
-## 鸣谢
-
-原模组作者 Kamefrede、wiresegal。Psi 由 Vazkii 及其团队维护。
+MIT, see `LICENSE.md`. The original Random PSIdeas is © 2018 Kamefrede and wiresegal and declares the MIT license on its CurseForge page (its source repository has no license file). The spell piece, item, block and effect textures, the CAD case and tool models, and the English and Chinese texts are taken from the original mod. The bundled EvalEx library is Apache License 2.0.

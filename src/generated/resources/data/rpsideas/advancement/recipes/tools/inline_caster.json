@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:feature",
+      "feature": "inline_caster"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_socket": {

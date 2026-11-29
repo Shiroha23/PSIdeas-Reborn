@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:feature",
+      "feature": "spell_magazine"
+    }
+  ],
   "type": "rpsideas:magazine",
   "category": "misc"
 }

@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.block_properties",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/operator_stored_energy.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

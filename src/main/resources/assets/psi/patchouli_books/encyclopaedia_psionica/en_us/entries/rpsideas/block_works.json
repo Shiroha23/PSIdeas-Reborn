@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.block_works",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/trick_plant.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

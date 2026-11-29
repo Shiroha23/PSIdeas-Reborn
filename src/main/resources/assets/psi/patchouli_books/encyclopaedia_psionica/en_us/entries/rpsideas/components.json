@@ -2,6 +2,7 @@
   "name": "rpsideas.book.entry.components",
   "category": "psi:rpsideas",
   "icon": "rpsideas:optimized_cad_core",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

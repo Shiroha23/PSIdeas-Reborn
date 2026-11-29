@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.secondary_operators",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/operator_truncate.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",

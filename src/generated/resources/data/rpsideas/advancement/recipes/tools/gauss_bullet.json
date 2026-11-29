@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:feature",
+      "feature": "gauss_rifle"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_psidust": {

@@ -1,7 +1,10 @@
 package io.github.shiroha23.rpsideas;
 
 import com.mojang.logging.LogUtils;
+import io.github.shiroha23.rpsideas.config.FeatureCondition;
+import io.github.shiroha23.rpsideas.config.RPSConfig;
 import io.github.shiroha23.rpsideas.effect.ModEffects;
+import net.neoforged.fml.config.ModConfig;
 import io.github.shiroha23.rpsideas.item.ComponentEvents;
 import io.github.shiroha23.rpsideas.registry.ModDataComponents;
 import io.github.shiroha23.rpsideas.registry.ModItems;
@@ -31,6 +34,9 @@ public final class RPSIdeas {
         ModEffects.register(modBus);
         ModSpellPieces.init();
         ModRegistries.register(modBus);
+        FeatureCondition.CONDITIONS.register(modBus);
+        container.registerConfig(ModConfig.Type.SERVER, RPSConfig.SERVER_SPEC);
+        container.registerConfig(ModConfig.Type.STARTUP, RPSConfig.STARTUP_SPEC);
         ComponentEvents.registerPsiListeners();
         io.github.shiroha23.rpsideas.item.FlowGear.registerPsiListeners();
         LOGGER.info("PSIdeas Reborn loading");

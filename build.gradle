@@ -8,7 +8,7 @@ version = "${minecraft_version}-${mod_version}"
 group = mod_group_id
 
 base {
-    archivesName = 'rpsideas-neoforge'
+    archivesName = mod_id
 }
 
 java {
@@ -73,6 +73,13 @@ neoForge {
             gameDirectory = file('runs/server')
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        // Screenshots items, blocks and book pages to runs/visual/screenshots, then quits
+        visualTest {
+            client()
+            gameDirectory = file('runs/visual')
+            systemProperty 'rpsideas.visualTest', 'true'
         }
 
         gameTestServer {

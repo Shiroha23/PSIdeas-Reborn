@@ -2,6 +2,7 @@
   "name": "psi.piecegroup.rpsideas.visual_auditive",
   "category": "psi:rpsideas",
   "icon": "rpsideas:textures/spell/trick_conjure_text.png",
+  "flag": "mod:rpsideas",
   "pages": [
     {
       "type": "text",
