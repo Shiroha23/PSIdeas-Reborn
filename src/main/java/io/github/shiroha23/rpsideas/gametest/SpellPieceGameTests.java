@@ -41,7 +41,7 @@ public final class SpellPieceGameTests {
     private SpellPieceGameTests() {}
 
     /** Result of running one piece. */
-    private static final class Run {
+    static final class Run {
         final Player player;
         final SpellPiece piece;
         final SpellContext context;
@@ -62,7 +62,11 @@ public final class SpellPieceGameTests {
      * input leaves that parameter unconnected.
      */
     private static Run setup(GameTestHelper helper, String name, String comment, Object... inputs) {
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        return setup(helper.makeMockPlayer(GameType.SURVIVAL), name, comment, inputs);
+    }
+
+    /** Like {@link #setup(GameTestHelper, String, String, Object...)} with a given caster. */
+    static Run setup(Player player, String name, String comment, Object... inputs) {
         Spell spell = new Spell();
         SpellPiece piece = create(spell, RPSIdeas.id(name));
         piece.comment = comment;
@@ -109,11 +113,11 @@ public final class SpellPieceGameTests {
         spell.grid.gridData[x][y] = piece;
     }
 
-    private static void expect(GameTestHelper helper, String what, Object expected, Object actual) {
+    static void expect(GameTestHelper helper, String what, Object expected, Object actual) {
         helper.assertTrue(Objects.equals(expected, actual), what + ": expected " + expected + " but got " + actual);
     }
 
-    private static Object exec(GameTestHelper helper, Run run) {
+    static Object exec(GameTestHelper helper, Run run) {
         try {
             return run.execute();
         } catch (SpellRuntimeException e) {

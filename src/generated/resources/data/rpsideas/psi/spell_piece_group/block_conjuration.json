@@ -1,0 +1,8 @@
+{
+  "main": "rpsideas:trick_conjure_ethereal_block",
+  "pieces": [
+    "rpsideas:trick_conjure_ethereal_block_sequence",
+    "rpsideas:trick_conjure_gravity",
+    "rpsideas:trick_conjure_gravity_sequence"
+  ]
+}

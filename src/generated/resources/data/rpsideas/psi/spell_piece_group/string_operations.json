@@ -6,6 +6,8 @@
     "rpsideas:operator_comment_format",
     "rpsideas:operator_string_concatenate",
     "rpsideas:operator_string_join",
-    "rpsideas:operator_get_sign_text"
+    "rpsideas:operator_get_sign_text",
+    "rpsideas:trick_labeled_debug",
+    "rpsideas:trick_labeled_channeled_debug"
   ]
 }

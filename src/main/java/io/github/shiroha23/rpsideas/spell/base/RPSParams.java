@@ -17,6 +17,7 @@ public final class RPSParams {
     public static final String FROM = PREFIX + "from1";
     public static final String TO = PREFIX + "to1";
     public static final String TAR = PREFIX + "tar";
+    public static final String PUNCHING_BAG = PREFIX + "punching_bag";
 
     private RPSParams() {}
 }

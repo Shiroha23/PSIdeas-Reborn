@@ -11,6 +11,7 @@ public final class RPSErrors {
     public static final String ENTITY_NOT_LIVING = PREFIX + "notliving";
     public static final String NAN = PREFIX + "nan";
     public static final String NULL_STRING = PREFIX + "null_string";
+    public static final String TARGET_SELF = PREFIX + "target_self";
 
     // Compilation
     public static final String NAN_COMMENT = PREFIX + "nan_comment";

@@ -1,4 +1,7 @@
 {
   "main": "rpsideas:selector_number_charges",
-  "pieces": []
+  "pieces": [
+    "rpsideas:trick_supress_next_trick",
+    "rpsideas:trick_slot_match"
+  ]
 }

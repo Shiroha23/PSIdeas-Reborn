@@ -1,0 +1,8 @@
+{
+  "main": "rpsideas:trick_plant",
+  "pieces": [
+    "rpsideas:trick_plant_sequence",
+    "rpsideas:trick_freeze_block",
+    "rpsideas:trick_rotate_block"
+  ]
+}

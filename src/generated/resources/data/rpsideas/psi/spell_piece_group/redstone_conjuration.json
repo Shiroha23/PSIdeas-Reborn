@@ -1,0 +1,8 @@
+{
+  "main": "rpsideas:trick_pulsar",
+  "pieces": [
+    "rpsideas:trick_pulsar_sequence",
+    "rpsideas:trick_pulsar_light",
+    "rpsideas:trick_conjure_star"
+  ]
+}

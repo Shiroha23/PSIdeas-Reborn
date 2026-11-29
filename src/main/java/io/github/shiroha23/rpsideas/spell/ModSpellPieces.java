@@ -12,6 +12,10 @@ import io.github.shiroha23.rpsideas.spell.operator.vector.PieceRaycastOperators;
 import io.github.shiroha23.rpsideas.spell.operator.vector.PieceVectorOperators;
 import io.github.shiroha23.rpsideas.spell.other.PieceInOutConnector;
 import io.github.shiroha23.rpsideas.spell.selector.PieceSelectors;
+import io.github.shiroha23.rpsideas.spell.trick.PieceBlockTricks;
+import io.github.shiroha23.rpsideas.spell.trick.PieceConjureTricks;
+import io.github.shiroha23.rpsideas.spell.trick.PieceEntityTricks;
+import io.github.shiroha23.rpsideas.spell.trick.PieceMiscTricks;
 import net.minecraft.resources.ResourceLocation;
 import vazkii.psi.api.spell.SpellPiece;
 import vazkii.psi.api.spell.SpellPieceType;
@@ -46,6 +50,12 @@ public final class ModSpellPieces {
     public static final String ENTITY_QUERIES = "entity_queries";
     public static final String BLOCK_PROPERTIES = "block_properties";
     public static final String ADVANCED_LOOPCAST_CONTROL = "advanced_loopcast_control";
+    public static final String BLOCK_CONJURATION = "block_conjuration";
+    public static final String REDSTONE_CONJURATION = "redstone_conjuration";
+    public static final String BLOCK_WORKS = "block_works";
+    public static final String LIVING_MANIPULATION = "living_manipulation";
+    public static final String MOVEMENT = "movement";
+    public static final String SMELTERY = "smeltery";
 
     static {
         // Radix numerics
@@ -94,6 +104,8 @@ public final class ModSpellPieces {
         piece(STRING_OPERATIONS, "operator_string_concatenate", PieceStringOperators.Concatenate.class);
         piece(STRING_OPERATIONS, "operator_string_join", PieceStringOperators.JoinWithSpace.class);
         piece(STRING_OPERATIONS, "operator_get_sign_text", PieceStringOperators.GetSignText.class);
+        piece(STRING_OPERATIONS, "trick_labeled_debug", PieceMiscTricks.LabeledDebugTrick.class);
+        piece(STRING_OPERATIONS, "trick_labeled_channeled_debug", PieceMiscTricks.LabeledChanneledDebug.class);
 
         // Entity lists and queries
         main(ENTITY_QUERIES, "selector_empty_list", PieceSelectors.EmptyList.class);
@@ -115,6 +127,38 @@ public final class ModSpellPieces {
 
         // Advanced loopcast control
         main(ADVANCED_LOOPCAST_CONTROL, "selector_number_charges", PieceSelectors.NumberCharges.class);
+        piece(ADVANCED_LOOPCAST_CONTROL, "trick_supress_next_trick", PieceMiscTricks.SuppressNextTrick.class);
+        piece(ADVANCED_LOOPCAST_CONTROL, "trick_slot_match", PieceMiscTricks.SlotMatch.class);
+
+        // Block conjuration
+        main(BLOCK_CONJURATION, "trick_conjure_ethereal_block", PieceConjureTricks.Ethereal.class);
+        piece(BLOCK_CONJURATION, "trick_conjure_ethereal_block_sequence", PieceConjureTricks.EtherealSequence.class);
+        piece(BLOCK_CONJURATION, "trick_conjure_gravity", PieceConjureTricks.Gravity.class);
+        piece(BLOCK_CONJURATION, "trick_conjure_gravity_sequence", PieceConjureTricks.GravitySequence.class);
+
+        // Alternate (redstone) conjuration
+        main(REDSTONE_CONJURATION, "trick_pulsar", PieceConjureTricks.Pulsar.class);
+        piece(REDSTONE_CONJURATION, "trick_pulsar_sequence", PieceConjureTricks.PulsarSequence.class);
+        piece(REDSTONE_CONJURATION, "trick_pulsar_light", PieceConjureTricks.PulsarLight.class);
+        piece(REDSTONE_CONJURATION, "trick_conjure_star", PieceConjureTricks.Star.class);
+
+        // Block works
+        main(BLOCK_WORKS, "trick_plant", PieceBlockTricks.Plant.class);
+        piece(BLOCK_WORKS, "trick_plant_sequence", PieceBlockTricks.PlantSequence.class);
+        piece(BLOCK_WORKS, "trick_freeze_block", PieceBlockTricks.Freeze.class);
+        piece(BLOCK_WORKS, "trick_rotate_block", PieceBlockTricks.Rotate.class);
+
+        // Living manipulation
+        main(LIVING_MANIPULATION, "trick_flashbang", PieceEntityTricks.Flashbang.class);
+        piece(LIVING_MANIPULATION, "trick_soothe", PieceEntityTricks.Soothe.class);
+        piece(LIVING_MANIPULATION, "trick_riot", PieceEntityTricks.Riot.class);
+
+        // Movement
+        main(MOVEMENT, "trick_open_elytra", PieceEntityTricks.OpenElytra.class);
+        piece(MOVEMENT, "trick_close_elytra", PieceEntityTricks.CloseElytra.class);
+
+        // Smeltery
+        main(SMELTERY, "trick_repair", PieceMiscTricks.Repair.class);
     }
 
     private ModSpellPieces() {}
