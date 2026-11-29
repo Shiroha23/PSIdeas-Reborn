@@ -3,6 +3,7 @@ package io.github.shiroha23.rpsideas;
 import com.mojang.logging.LogUtils;
 import io.github.shiroha23.rpsideas.effect.ModEffects;
 import io.github.shiroha23.rpsideas.registry.ModBlocks;
+import io.github.shiroha23.rpsideas.registry.ModEntities;
 import io.github.shiroha23.rpsideas.registry.ModRegistries;
 import io.github.shiroha23.rpsideas.spell.ModSpellPieces;
 import net.minecraft.resources.ResourceLocation;
@@ -19,6 +20,7 @@ public final class RPSIdeas {
 
     public RPSIdeas(IEventBus modBus, ModContainer container) {
         ModBlocks.init();
+        ModEntities.init();
         ModEffects.register(modBus);
         ModSpellPieces.init();
         ModRegistries.register(modBus);

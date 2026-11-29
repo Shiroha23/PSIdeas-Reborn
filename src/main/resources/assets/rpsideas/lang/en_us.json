@@ -15,6 +15,7 @@
   "entity.entity_summoned_clone.name": "Summoned Clone",
   "entity.gauss_pulse.name": "Gauss Pulse",
   "entity.psi_mana_burst.name": "Psi Mana Burst",
+  "entity.rpsideas.hail": "Hail",
   "entity.sniper_bullet.name": "Sniper Round",
   "item.minecraft.lingering_potion.effect.rpsideas_psipulse": "Lingering Potion of Intense Focus",
   "item.minecraft.lingering_potion.effect.rpsideas_psishock": "Lingering Potion of Mental Disruption",

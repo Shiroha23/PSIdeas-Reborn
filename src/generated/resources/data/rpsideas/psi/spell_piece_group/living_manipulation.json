@@ -2,6 +2,8 @@
   "main": "rpsideas:trick_flashbang",
   "pieces": [
     "rpsideas:trick_soothe",
-    "rpsideas:trick_riot"
+    "rpsideas:trick_riot",
+    "rpsideas:trick_clairvoyance",
+    "rpsideas:trick_summon_hail"
   ]
 }

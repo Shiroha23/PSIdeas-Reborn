@@ -1,0 +1,6 @@
+{
+  "main": "rpsideas:trick_num_broadcast",
+  "pieces": [
+    "rpsideas:selector_transmission"
+  ]
+}

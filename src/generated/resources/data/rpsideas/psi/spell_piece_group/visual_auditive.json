@@ -1,0 +1,7 @@
+{
+  "main": "rpsideas:trick_conjure_text",
+  "pieces": [
+    "rpsideas:trick_firework",
+    "rpsideas:trick_silence"
+  ]
+}

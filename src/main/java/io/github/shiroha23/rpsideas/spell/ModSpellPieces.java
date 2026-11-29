@@ -13,9 +13,11 @@ import io.github.shiroha23.rpsideas.spell.operator.vector.PieceVectorOperators;
 import io.github.shiroha23.rpsideas.spell.other.PieceInOutConnector;
 import io.github.shiroha23.rpsideas.spell.selector.PieceSelectors;
 import io.github.shiroha23.rpsideas.spell.trick.PieceBlockTricks;
+import io.github.shiroha23.rpsideas.spell.trick.PieceBroadcastTricks;
 import io.github.shiroha23.rpsideas.spell.trick.PieceConjureTricks;
 import io.github.shiroha23.rpsideas.spell.trick.PieceEntityTricks;
 import io.github.shiroha23.rpsideas.spell.trick.PieceMiscTricks;
+import io.github.shiroha23.rpsideas.spell.trick.PieceWorldTricks;
 import net.minecraft.resources.ResourceLocation;
 import vazkii.psi.api.spell.SpellPiece;
 import vazkii.psi.api.spell.SpellPieceType;
@@ -56,6 +58,8 @@ public final class ModSpellPieces {
     public static final String LIVING_MANIPULATION = "living_manipulation";
     public static final String MOVEMENT = "movement";
     public static final String SMELTERY = "smeltery";
+    public static final String VISUAL_AUDITIVE = "visual_auditive";
+    public static final String INTER_CAD = "inter_cad";
 
     static {
         // Radix numerics
@@ -152,6 +156,17 @@ public final class ModSpellPieces {
         main(LIVING_MANIPULATION, "trick_flashbang", PieceEntityTricks.Flashbang.class);
         piece(LIVING_MANIPULATION, "trick_soothe", PieceEntityTricks.Soothe.class);
         piece(LIVING_MANIPULATION, "trick_riot", PieceEntityTricks.Riot.class);
+        piece(LIVING_MANIPULATION, "trick_clairvoyance", PieceWorldTricks.Clairvoyance.class);
+        piece(LIVING_MANIPULATION, "trick_summon_hail", PieceWorldTricks.SummonHail.class);
+
+        // Visual and auditive
+        main(VISUAL_AUDITIVE, "trick_conjure_text", PieceWorldTricks.ConjureText.class);
+        piece(VISUAL_AUDITIVE, "trick_firework", PieceWorldTricks.Firework.class);
+        piece(VISUAL_AUDITIVE, "trick_silence", PieceWorldTricks.Silence.class);
+
+        // Inter-CAD communication
+        main(INTER_CAD, "trick_num_broadcast", PieceBroadcastTricks.Broadcast.class);
+        piece(INTER_CAD, "selector_transmission", PieceBroadcastTricks.Transmission.class);
 
         // Movement
         main(MOVEMENT, "trick_open_elytra", PieceEntityTricks.OpenElytra.class);

@@ -6,7 +6,10 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import io.github.shiroha23.rpsideas.registry.ModEntities;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import vazkii.psi.api.ClientPsiAPI;
 import vazkii.psi.api.PsiAPI;
 
@@ -25,5 +28,11 @@ public final class RPSIdeasClient {
 
     public RPSIdeasClient(IEventBus modBus) {
         SPELL_PIECE_MATERIALS.register(modBus);
+        modBus.addListener(RPSIdeasClient::registerRenderers);
+    }
+
+    private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        // Hail is drawn with particles only
+        event.registerEntityRenderer(ModEntities.HAIL.get(), NoopRenderer::new);
     }
 }

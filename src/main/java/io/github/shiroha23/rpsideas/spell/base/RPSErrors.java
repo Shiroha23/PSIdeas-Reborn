@@ -12,9 +12,13 @@ public final class RPSErrors {
     public static final String NAN = PREFIX + "nan";
     public static final String NULL_STRING = PREFIX + "null_string";
     public static final String TARGET_SELF = PREFIX + "target_self";
+    public static final String TEXT = PREFIX + "text";
+    public static final String NO_MESSAGE = PREFIX + "no_message";
 
     // Compilation
     public static final String NAN_COMMENT = PREFIX + "nan_comment";
+    public static final String VOLUME = PREFIX + "volume";
+    public static final String RADIUS = PREFIX + "radius";
 
     private RPSErrors() {}
 }
