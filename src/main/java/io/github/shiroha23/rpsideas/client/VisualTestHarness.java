@@ -47,7 +47,7 @@ import java.util.function.Consumer;
  * Dev-only visual check ({@code gradlew runVisualTest}): opens (or creates) the world
  * {@value #WORLD}, builds a small showcase, takes screenshots of it, of the inventory and of the
  * manual pages, then quits. Screenshots go to {@code runs/visual/screenshots/rpsideas_*.png}.
- * Only active when the {@code rpsideas.visualTest} system property is set.
+ * Only active when the {@code rpsideas.visualTest} system property is set; not shipped in the jar.
  */
 public final class VisualTestHarness {
 
@@ -63,12 +63,11 @@ public final class VisualTestHarness {
     private String lastScreen = "";
     private BlockPos base = BlockPos.ZERO;
 
-    public static void installIfRequested() {
-        if (Boolean.getBoolean("rpsideas.visualTest")) {
-            RPSIdeas.LOGGER.info("[visual test] enabled");
-            VisualTestHarness harness = new VisualTestHarness();
-            NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> harness.onTick());
-        }
+    /** Called reflectively by RPSIdeasClient when {@code rpsideas.visualTest} is set. */
+    public static void install() {
+        RPSIdeas.LOGGER.info("[visual test] enabled");
+        VisualTestHarness harness = new VisualTestHarness();
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> harness.onTick());
     }
 
     private VisualTestHarness() {

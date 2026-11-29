@@ -167,3 +167,11 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// The visual test harness is dev-only: keep it out of the release jars
+tasks.named('jar') {
+    exclude 'io/github/shiroha23/rpsideas/client/VisualTestHarness*'
+}
+tasks.named('sourcesJar') {
+    exclude 'io/github/shiroha23/rpsideas/client/VisualTestHarness*'
+}
