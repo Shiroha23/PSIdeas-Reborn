@@ -44,14 +44,6 @@ public final class RPSIdeasClient {
         modBus.addListener(RPSIdeasClient::registerRenderers);
         modBus.addListener(RPSIdeasClient::registerItemColors);
         modBus.addListener(RPSIdeasClient::clientSetup);
-        // Dev-only harness (gradlew runVisualTest); its classes are left out of the release jar
-        if (Boolean.getBoolean("rpsideas.visualTest")) {
-            try {
-                Class.forName("io.github.shiroha23.rpsideas.client.VisualTestHarness").getMethod("install").invoke(null);
-            } catch (ReflectiveOperationException e) {
-                RPSIdeas.LOGGER.error("Visual test harness not available", e);
-            }
-        }
     }
 
     /** Vanilla only adds the "cast" and "blocking" model predicates to its own rod and shield. */

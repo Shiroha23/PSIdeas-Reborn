@@ -46,9 +46,11 @@ Requires JDK 21.
 ./gradlew runClient           # dev client, with JEI and Jade loaded
 ./gradlew runData             # regenerate src/generated/resources
 ./gradlew test                # unit tests
-./gradlew runGameTestServer   # headless in-game tests (src/main/java/.../gametest)
+./gradlew runGameTestServer   # headless in-game tests (src/gametest)
 ./gradlew runVisualTest       # screenshots items, blocks and book pages to runs/visual/screenshots
 ```
+
+GameTests, their structures and the visual test harness live in the `src/gametest` source set: the dev runs load it, the jar does not.
 
 Psi 1.21.1-110 comes from the Modrinth Maven (`maven.modrinth:psi:1.21.1-110-neoforge`), Patchouli and JEI from the BlameJared Maven.
 

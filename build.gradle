@@ -21,8 +21,18 @@ sourceSets.main.resources {
     exclude '.cache/**'
 }
 
+// GameTests, their structures and the visual test harness: loaded in the dev runs, never in the jar
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    gametestImplementation.extendsFrom implementation
+    gametestRuntimeClasspath.extendsFrom runtimeClasspath
 }
 
 repositories {
@@ -64,12 +74,14 @@ neoForge {
 
         client {
             client()
+            sourceSet = sourceSets.gametest
             gameDirectory = file('runs/client')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         server {
             server()
+            sourceSet = sourceSets.gametest
             gameDirectory = file('runs/server')
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -78,12 +90,14 @@ neoForge {
         // Screenshots items, blocks and book pages to runs/visual/screenshots, then quits
         visualTest {
             client()
+            sourceSet = sourceSets.gametest
             gameDirectory = file('runs/visual')
             systemProperty 'rpsideas.visualTest', 'true'
         }
 
         gameTestServer {
             type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
             gameDirectory = file('runs/gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
@@ -100,8 +114,11 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
+
+    addModdingDependenciesTo(sourceSets.gametest)
 
     unitTest {
         enable()
@@ -166,12 +183,4 @@ idea {
         downloadSources = true
         downloadJavadoc = true
     }
-}
-
-// The visual test harness is dev-only: keep it out of the release jars
-tasks.named('jar') {
-    exclude 'io/github/shiroha23/rpsideas/client/VisualTestHarness*'
-}
-tasks.named('sourcesJar') {
-    exclude 'io/github/shiroha23/rpsideas/client/VisualTestHarness*'
 }

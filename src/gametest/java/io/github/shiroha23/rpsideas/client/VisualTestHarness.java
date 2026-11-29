@@ -33,6 +33,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import vazkii.patchouli.api.PatchouliAPI;
@@ -47,8 +51,10 @@ import java.util.function.Consumer;
  * Dev-only visual check ({@code gradlew runVisualTest}): opens (or creates) the world
  * {@value #WORLD}, builds a small showcase, takes screenshots of it, of the inventory and of the
  * manual pages, then quits. Screenshots go to {@code runs/visual/screenshots/rpsideas_*.png}.
- * Only active when the {@code rpsideas.visualTest} system property is set; not shipped in the jar.
+ * Only active when the {@code rpsideas.visualTest} system property is set. Lives in the gametest
+ * source set, so it is never shipped in the jar.
  */
+@EventBusSubscriber(modid = RPSIdeas.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class VisualTestHarness {
 
     private static final String WORLD = "rpsideas_visual_test";
@@ -63,8 +69,11 @@ public final class VisualTestHarness {
     private String lastScreen = "";
     private BlockPos base = BlockPos.ZERO;
 
-    /** Called reflectively by RPSIdeasClient when {@code rpsideas.visualTest} is set. */
-    public static void install() {
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        if (!Boolean.getBoolean("rpsideas.visualTest")) {
+            return;
+        }
         RPSIdeas.LOGGER.info("[visual test] enabled");
         VisualTestHarness harness = new VisualTestHarness();
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> harness.onTick());
