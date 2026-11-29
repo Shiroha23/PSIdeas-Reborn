@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:water_bucket"
+    },
+    "D": {
+      "item": "psi:psidust"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    " D ",
+    "GBG",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:liquid_colorizer"
+  }
+}

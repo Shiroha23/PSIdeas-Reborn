@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "tag": "c:gems/psigem"
+    },
+    "P": {
+      "tag": "c:ingots/psimetal"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    " P ",
+    "RGR",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:virtual_thread_cad_core"
+  }
+}

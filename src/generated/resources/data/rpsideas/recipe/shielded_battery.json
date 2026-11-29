@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "tag": "c:ingots/ebony_psimetal"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "c:gems/psigem"
+    }
+  },
+  "pattern": [
+    "I I",
+    "PEP",
+    "I I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:shielded_battery"
+  }
+}

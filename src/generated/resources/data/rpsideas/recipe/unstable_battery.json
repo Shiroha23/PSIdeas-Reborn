@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "tag": "c:ingots/ebony_psimetal"
+    },
+    "G": {
+      "tag": "c:ingots/iron"
+    },
+    "I": {
+      "tag": "c:ingots/gold"
+    },
+    "P": {
+      "tag": "c:gems/psigem"
+    }
+  },
+  "pattern": [
+    " I ",
+    "EPE",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:unstable_battery"
+  }
+}

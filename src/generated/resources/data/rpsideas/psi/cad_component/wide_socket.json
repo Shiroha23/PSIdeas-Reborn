@@ -1,0 +1,7 @@
+{
+  "type": "socket",
+  "stats": {
+    "bandwidth": 9,
+    "sockets": 1
+  }
+}

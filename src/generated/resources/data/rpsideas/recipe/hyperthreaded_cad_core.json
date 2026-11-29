@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "tag": "c:ingots/psimetal"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "V": {
+      "item": "rpsideas:virtual_thread_cad_core"
+    }
+  },
+  "pattern": [
+    " R ",
+    "GVG",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:hyperthreaded_cad_core"
+  }
+}
