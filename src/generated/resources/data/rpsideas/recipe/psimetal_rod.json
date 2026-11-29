@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": {
+      "tag": "c:gems/psigem"
+    },
+    "G": {
+      "tag": "c:ingots/psimetal"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "  I",
+    " ID",
+    "I G"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:psimetal_rod"
+  }
+}

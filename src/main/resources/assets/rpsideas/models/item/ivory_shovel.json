@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "rpsideas:item/ivory_shovel",
+    "layer1": "rpsideas:item/shovel_overlay"
+  }
+}

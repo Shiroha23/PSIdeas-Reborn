@@ -1,5 +1,6 @@
 package io.github.shiroha23.rpsideas.registry;
 
+import io.github.shiroha23.rpsideas.entity.GaussPulseEntity;
 import io.github.shiroha23.rpsideas.entity.HailEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -13,6 +14,13 @@ public final class ModEntities {
                     .clientTrackingRange(8)
                     .updateInterval(2)
                     .build("rpsideas:hail"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<GaussPulseEntity>> GAUSS_PULSE = ModRegistries.ENTITIES.register("gauss_pulse",
+            () -> EntityType.Builder.<GaussPulseEntity>of(GaussPulseEntity::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build("rpsideas:gauss_pulse"));
 
     private ModEntities() {}
 

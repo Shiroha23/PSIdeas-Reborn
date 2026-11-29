@@ -22,6 +22,14 @@ public final class ModRecipes {
             ModRegistries.RECIPE_SERIALIZERS.register("attach_cuff_key",
                     () -> new SimpleCraftingRecipeSerializer<>(ToolRecipes.AttachCuffKey::new));
 
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.shiroha23.rpsideas.item.FlowGear.AttachBattlecaster>> ATTACH_BATTLECASTER =
+            ModRegistries.RECIPE_SERIALIZERS.register("attach_battlecaster",
+                    () -> new SimpleCraftingRecipeSerializer<>(io.github.shiroha23.rpsideas.item.FlowGear.AttachBattlecaster::new));
+
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.shiroha23.rpsideas.crafting.SocketTransferRecipe>> SOCKET_TRANSFER =
+            ModRegistries.RECIPE_SERIALIZERS.register("socket_transfer",
+                    () -> new SimpleCraftingRecipeSerializer<>(io.github.shiroha23.rpsideas.crafting.SocketTransferRecipe::new));
+
     private ModRecipes() {}
 
     public static void init() {}

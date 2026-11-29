@@ -1,7 +1,11 @@
 package io.github.shiroha23.rpsideas.registry;
 
 import io.github.shiroha23.rpsideas.RPSIdeas;
+import io.github.shiroha23.rpsideas.item.FlowGear;
+import io.github.shiroha23.rpsideas.item.GaussRifleItem;
 import io.github.shiroha23.rpsideas.item.MagazineItem;
+import vazkii.psi.common.item.armor.ItemPsimetalArmor;
+import io.github.shiroha23.rpsideas.item.PsiTools;
 import io.github.shiroha23.rpsideas.item.RPSColorizers;
 import io.github.shiroha23.rpsideas.item.RPSTools;
 import net.minecraft.core.registries.Registries;
@@ -75,6 +79,43 @@ public final class ModItems {
     public static final DeferredItem<RPSTools.Cuffs> PSI_CUFFS = register("psi_cuffs", RPSTools.Cuffs::new);
     public static final DeferredItem<RPSTools.CuffKey> PSI_CUFF_KEY = register("psi_cuff_key", RPSTools.CuffKey::new);
 
+    // Psimetal and Flow tools (all hold three spell bullets)
+    private static final List<DeferredItem<? extends Item>> SOCKETED_TOOLS = new ArrayList<>();
+    public static final DeferredItem<PsiTools.FlowPickaxe> EBONY_PICKAXE = tool("ebony_pickaxe", p -> new PsiTools.FlowPickaxe(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<PsiTools.FlowShovel> EBONY_SHOVEL = tool("ebony_shovel", p -> new PsiTools.FlowShovel(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<PsiTools.FlowAxe> EBONY_AXE = tool("ebony_axe", p -> new PsiTools.FlowAxe(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<PsiTools.FlowSword> EBONY_SWORD = tool("ebony_sword", p -> new PsiTools.FlowSword(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<PsiTools.Hoe> EBONY_HOE = tool("ebony_hoe", p -> new PsiTools.Hoe(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<PsiTools.Shears> EBONY_SHEARS = tool("ebony_shears", p -> new PsiTools.Shears(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<PsiTools.Rod> EBONY_ROD = tool("ebony_rod", p -> new PsiTools.Rod(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<PsiTools.Shield> EBONY_SHIELD = tool("ebony_shield", p -> new PsiTools.Shield(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<PsiTools.FlowPickaxe> IVORY_PICKAXE = tool("ivory_pickaxe", p -> new PsiTools.FlowPickaxe(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<PsiTools.FlowShovel> IVORY_SHOVEL = tool("ivory_shovel", p -> new PsiTools.FlowShovel(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<PsiTools.FlowAxe> IVORY_AXE = tool("ivory_axe", p -> new PsiTools.FlowAxe(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<PsiTools.FlowSword> IVORY_SWORD = tool("ivory_sword", p -> new PsiTools.FlowSword(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<PsiTools.Hoe> IVORY_HOE = tool("ivory_hoe", p -> new PsiTools.Hoe(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<PsiTools.Shears> IVORY_SHEARS = tool("ivory_shears", p -> new PsiTools.Shears(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<PsiTools.Rod> IVORY_ROD = tool("ivory_rod", p -> new PsiTools.Rod(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<PsiTools.Hoe> PSIMETAL_HOE = tool("psimetal_hoe", p -> new PsiTools.Hoe(PsiTools.Metal.PSIMETAL, p));
+    public static final DeferredItem<PsiTools.Shears> PSIMETAL_SHEARS = tool("psimetal_shears", p -> new PsiTools.Shears(PsiTools.Metal.PSIMETAL, p));
+    public static final DeferredItem<PsiTools.Rod> PSIMETAL_ROD = tool("psimetal_rod", p -> new PsiTools.Rod(PsiTools.Metal.PSIMETAL, p));
+    public static final DeferredItem<PsiTools.Shield> PSIMETAL_SHIELD = tool("psimetal_shield", p -> new PsiTools.Shield(PsiTools.Metal.PSIMETAL, p));
+
+    // Exosuits (also hold three bullets), sensor and battlecaster
+    private static final List<DeferredItem<? extends Item>> SOCKETED_ARMOR = new ArrayList<>();
+    public static final DeferredItem<FlowGear.Helmet> EBONY_HELMET = armor("ebony_helmet", p -> new FlowGear.Helmet(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<FlowGear.Chestplate> EBONY_CHESTPLATE = armor("ebony_chestplate", p -> new FlowGear.Chestplate(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<FlowGear.Leggings> EBONY_LEGGINGS = armor("ebony_leggings", p -> new FlowGear.Leggings(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<FlowGear.Boots> EBONY_BOOTS = armor("ebony_boots", p -> new FlowGear.Boots(PsiTools.Metal.EBONY, p));
+    public static final DeferredItem<FlowGear.Helmet> IVORY_HELMET = armor("ivory_helmet", p -> new FlowGear.Helmet(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<FlowGear.Chestplate> IVORY_CHESTPLATE = armor("ivory_chestplate", p -> new FlowGear.Chestplate(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<FlowGear.Leggings> IVORY_LEGGINGS = armor("ivory_leggings", p -> new FlowGear.Leggings(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<FlowGear.Boots> IVORY_BOOTS = armor("ivory_boots", p -> new FlowGear.Boots(PsiTools.Metal.IVORY, p));
+    public static final DeferredItem<FlowGear.BioticSensor> BIOTIC_SENSOR = register("biotic_sensor", FlowGear.BioticSensor::new);
+    public static final DeferredItem<Item> BATTLECASTER = register("battlecaster", Item::new);
+    public static final DeferredItem<GaussRifleItem> GAUSS_RIFLE = register("gauss_rifle", GaussRifleItem::new);
+    public static final DeferredItem<Item> GAUSS_BULLET = ModRegistries.ITEMS.register("gauss_bullet", () -> new Item(new Item.Properties()));
+
     // CAD cases (block items keep their contents)
     public static final Map<DyeColor, DeferredItem<BlockItem>> CAD_CASES = ModBlocks.CAD_CASES.entrySet().stream()
             .collect(Collectors.toMap(Map.Entry::getKey,
@@ -89,6 +130,7 @@ public final class ModItems {
                         for (DeferredItem<? extends Item> item : TAB_ORDER) {
                             output.accept(item.get());
                         }
+                        output.accept(GAUSS_BULLET.get());
                         output.accept(exampleCyclic());
                         output.accept(MagazineItem.withSocket(MAGAZINE.get(), params.holders(),
                                 new ItemStack(ModCADComponents.cadSocketHuge.get())));
@@ -104,6 +146,26 @@ public final class ModItems {
         PsiLookups.registerItem(PsiCapabilities.SPELL_ACCEPTOR, ISpellAcceptor.class, stack -> new ToolSocketable(stack, 1), caster);
         PsiLookups.registerItem(PsiCapabilities.PSI_BAR_DISPLAY, IPsiBarDisplay.class, stack -> new ToolSocketable(stack, 1), caster);
         PsiLookups.registerItem(PsiCapabilities.SOCKETABLE, ISocketable.class, MagazineItem.Socketable::new, List.of(MAGAZINE));
+        PsiLookups.registerItem(PsiCapabilities.SOCKETABLE, ISocketable.class, stack -> new ToolSocketable(stack, 3), SOCKETED_TOOLS);
+        PsiLookups.registerItem(PsiCapabilities.SPELL_ACCEPTOR, ISpellAcceptor.class, stack -> new ToolSocketable(stack, 3), SOCKETED_TOOLS);
+        PsiLookups.registerItem(PsiCapabilities.PSI_BAR_DISPLAY, IPsiBarDisplay.class, stack -> new ToolSocketable(stack, 3), SOCKETED_TOOLS);
+        PsiLookups.registerItem(PsiCapabilities.SOCKETABLE, ISocketable.class, stack -> new ItemPsimetalArmor.ArmorSocketable(stack, 3), SOCKETED_ARMOR);
+        PsiLookups.registerItem(PsiCapabilities.SPELL_ACCEPTOR, ISpellAcceptor.class, stack -> new ItemPsimetalArmor.ArmorSocketable(stack, 3), SOCKETED_ARMOR);
+        PsiLookups.registerItem(PsiCapabilities.PSI_BAR_DISPLAY, IPsiBarDisplay.class, stack -> new ItemPsimetalArmor.ArmorSocketable(stack, 3), SOCKETED_ARMOR);
+    }
+
+    private static <T extends Item> DeferredItem<T> tool(String name, Function<Item.Properties, T> factory) {
+        DeferredItem<T> item = ModRegistries.ITEMS.register(name, () -> factory.apply(new Item.Properties()));
+        TAB_ORDER.add(item);
+        SOCKETED_TOOLS.add(item);
+        return item;
+    }
+
+    private static <T extends Item> DeferredItem<T> armor(String name, Function<Item.Properties, T> factory) {
+        DeferredItem<T> item = ModRegistries.ITEMS.register(name, () -> factory.apply(new Item.Properties()));
+        TAB_ORDER.add(item);
+        SOCKETED_ARMOR.add(item);
+        return item;
     }
 
     private static <T extends Item> DeferredItem<T> register(String name, Function<Item.Properties, T> factory) {

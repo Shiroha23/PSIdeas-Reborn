@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "rpsideas:item/ebony_axe",
+    "layer1": "rpsideas:item/axe_overlay"
+  }
+}

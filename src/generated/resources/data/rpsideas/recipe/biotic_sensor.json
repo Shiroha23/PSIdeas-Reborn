@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "c:ingots/psimetal"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PEI",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:biotic_sensor"
+  }
+}

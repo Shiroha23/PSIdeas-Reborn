@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rpsideas:item/ebony_helmet",
+    "layer1": "rpsideas:item/helmet_overlay",
+    "layer2": "psi:item/psimetal_exosuit_helmet_sensor"
+  }
+}

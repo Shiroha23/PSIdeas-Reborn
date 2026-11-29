@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rpsideas:item/ebony_leggings",
+    "layer1": "rpsideas:item/leggings_overlay"
+  }
+}

@@ -40,6 +40,11 @@ public final class ModDataComponents {
             ModRegistries.DATA_COMPONENTS.registerComponentType("cuff_key_name", builder -> builder
                     .persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
 
+    /** Set on tools that have an Integrated Battlecaster built in. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> BATTLECASTER =
+            ModRegistries.DATA_COMPONENTS.registerComponentType("battlecaster", builder -> builder
+                    .persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
     private ModDataComponents() {}
 
     public static void init() {}

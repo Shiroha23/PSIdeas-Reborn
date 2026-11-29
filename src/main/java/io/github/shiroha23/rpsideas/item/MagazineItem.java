@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -32,6 +31,7 @@ import vazkii.psi.api.spell.CompiledSpell;
 import vazkii.psi.api.spell.EnumSpellStat;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.api.spell.Spell;
+import vazkii.psi.common.core.handler.PsiSoundHandler;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -128,7 +128,7 @@ public class MagazineItem extends Item {
         if (!fitsBandwidth || !fitsSlots) {
             player.displayClientMessage(Component.translatable(fitsBandwidth
                     ? "rpsideas.misc.slot_mismatch" : "rpsideas.misc.too_complex_bullet").withStyle(ChatFormatting.RED), true);
-            level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.5F, 0.5F);
+            level.playSound(null, player.blockPosition(), PsiSoundHandler.compileError.get(), SoundSource.PLAYERS, 0.5F, 1F);
             return InteractionResultHolder.fail(magazine);
         }
         for (int i = 0; i < needed; i++) {
@@ -137,7 +137,7 @@ public class MagazineItem extends Item {
             magSockets.setBulletInSocket(i, fromCad);
             cadSockets.setBulletInSocket(i, fromMag);
         }
-        level.playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 0.5F, 1F);
+        level.playSound(null, player.blockPosition(), PsiSoundHandler.bulletCreate.get(), SoundSource.PLAYERS, 0.5F, 1F);
         player.getCooldowns().addCooldown(this, 10);
         return InteractionResultHolder.success(magazine);
     }

@@ -91,6 +91,31 @@ public final class ModRecipeProvider extends RecipeProvider {
         shaped(ModItems.PSI_CUFF_KEY.get(), "PPP", "IDI")
                 .define('I', IVORY).define('D', psidust()).define('P', Items.PAPER)
                 .unlockedBy("has_ivory", has(IVORY)).save(out);
+        shaped(ModItems.PSIMETAL_HOE.get(), "DG", " I", " I")
+                .define('I', Tags.Items.INGOTS_IRON).define('D', PSIMETAL).define('G', PSIGEM)
+                .unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
+        shaped(ModItems.PSIMETAL_SHEARS.get(), " G", "D ")
+                .define('D', PSIGEM).define('G', PSIMETAL).unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
+        shaped(ModItems.PSIMETAL_ROD.get(), "  I", " ID", "I G")
+                .define('I', Tags.Items.INGOTS_IRON).define('D', PSIGEM).define('G', PSIMETAL)
+                .unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
+        shaped(ModItems.PSIMETAL_SHIELD.get(), "P P", "PGP", " P ")
+                .define('P', PSIMETAL).define('G', PSIGEM).unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
+        shaped(ModItems.BIOTIC_SENSOR.get(), " P ", "PEI", " I ")
+                .define('P', PSIMETAL).define('E', Items.ENDER_EYE).define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
+        shaped(ModItems.BATTLECASTER.get(), "II ", "PID", " ID")
+                .define('P', PSIMETAL).define('D', psidust()).define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_psimetal", has(PSIMETAL)).save(out);
+        shaped(ModItems.GAUSS_RIFLE.get(), "C  ", "IIP", "C I")
+                .define('I', Tags.Items.INGOTS_IRON).define('C', Tags.Items.INGOTS_COPPER).define('P', psidust())
+                .unlockedBy("has_psidust", has(psidust())).save(out);
+        shaped(ModItems.GAUSS_BULLET.get(), "ICP").define('I', Tags.Items.INGOTS_IRON).define('C', Tags.Items.INGOTS_COPPER).define('P', psidust())
+                .unlockedBy("has_psidust", has(psidust())).save(out);
+        SpecialRecipeBuilder.special(io.github.shiroha23.rpsideas.crafting.SocketTransferRecipe::new)
+                .save(out, RPSIdeas.id("socket_transfer").toString());
+        SpecialRecipeBuilder.special(io.github.shiroha23.rpsideas.item.FlowGear.AttachBattlecaster::new)
+                .save(out, RPSIdeas.id("attach_battlecaster").toString());
         SpecialRecipeBuilder.special(ToolRecipes.Magazine::new).save(out, RPSIdeas.id("magazine").toString());
         SpecialRecipeBuilder.special(ToolRecipes.AttachCuffKey::new).save(out, RPSIdeas.id("attach_cuff_key").toString());
         SpecialRecipeBuilder.special(ColorizerRecipes.Liquid::new).save(out, RPSIdeas.id("liquid_colorizer_inherit").toString());

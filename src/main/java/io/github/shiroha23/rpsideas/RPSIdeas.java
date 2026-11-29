@@ -32,6 +32,7 @@ public final class RPSIdeas {
         ModSpellPieces.init();
         ModRegistries.register(modBus);
         ComponentEvents.registerPsiListeners();
+        io.github.shiroha23.rpsideas.item.FlowGear.registerPsiListeners();
         LOGGER.info("Random PSIdeas Reborn loading");
     }
 

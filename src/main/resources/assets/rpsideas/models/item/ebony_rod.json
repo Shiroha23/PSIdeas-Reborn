@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/handheld_rod",
+  "textures": {
+    "layer0": "rpsideas:item/ebony_fishing_rod",
+    "layer1": "rpsideas:item/fishing_rod_overlay"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "cast": 1
+      },
+      "model": "rpsideas:item/ebony_rod_cast"
+    }
+  ]
+}

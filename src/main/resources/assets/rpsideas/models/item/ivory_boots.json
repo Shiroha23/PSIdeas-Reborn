@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rpsideas:item/ivory_boots",
+    "layer1": "rpsideas:item/boots_overlay"
+  }
+}

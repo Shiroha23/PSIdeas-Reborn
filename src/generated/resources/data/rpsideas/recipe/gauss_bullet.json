@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "item": "psi:psidust"
+    }
+  },
+  "pattern": [
+    "ICP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rpsideas:gauss_bullet"
+  }
+}
