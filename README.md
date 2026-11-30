@@ -54,6 +54,13 @@ GameTests, their structures, the visual test and the multiplayer test live in th
 
 The multiplayer test starts a dedicated server on a fresh world and a client that joins it. The client uses the CAD, Inline Caster, Gauss Rifle, Spell Magazine, keypad, CAD case, Psi-Cuffs and key with real inputs. Both sides check the results: server config sync, Psi sync, the configured Gauss Rifle cost, block and inventory state. It ends with a minute of casting and shooting while it watches the server tick time. Results go to `runs/mp-client/rpsideas_mp_results.txt`.
 
+### CI and releases
+
+GitHub Actions (`.github/workflows`):
+
+- **CI** runs on every push and pull request. It builds, runs the unit tests and GameTests, and checks the jar has no test code. It also runs the multiplayer and visual tests on a virtual display. The jars, test results and screenshots are uploaded as artifacts.
+- **Release** runs when a `v*` tag matching `mod_version` is pushed. It builds, tests, and attaches the jars to that GitHub Release, creating it if needed with the notes from `docs/release-notes/<tag>.md`. Versions with a `-` become pre-releases.
+
 Psi 1.21.1-110 comes from the Modrinth Maven (`maven.modrinth:psi:1.21.1-110-neoforge`), Patchouli and JEI from the BlameJared Maven.
 
 ## License
