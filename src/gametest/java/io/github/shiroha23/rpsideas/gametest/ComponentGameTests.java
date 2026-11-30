@@ -134,6 +134,26 @@ public final class ComponentGameTests {
         helper.succeed();
     }
 
+    /**
+     * The Shielded Battery gives back exactly the Psi lost to a hit, never more.
+     */
+    @GameTest(template = "floor")
+    public static void shieldedBatteryRestoresOnlyWhatWasLost(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2, 2.5)));
+        helper.getLevel().addFreshEntity(player);
+        player.getInventory().setItem(0, cad(helper, new ItemStack(ModCADComponents.cadAssemblyIron.get()),
+                new ItemStack(ModCADComponents.cadCoreBasic.get()), new ItemStack(ModItems.SHIELDED_BATTERY.get())));
+        var data = PlayerDataHandler.get(player);
+        int before = data.getTotalPsi() / 2;
+        data.availablePsi = before;
+        player.hurt(helper.getLevel().damageSources().generic(), 4F);
+        helper.assertTrue(player.getHealth() < player.getMaxHealth(), "the player should have been hurt");
+        helper.assertTrue(data.availablePsi == before, "Psi should stay at " + before + ", is " + data.availablePsi);
+        player.discard();
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE)
     public static void componentRecipesLoaded(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();

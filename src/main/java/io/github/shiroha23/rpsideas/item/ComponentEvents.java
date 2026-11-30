@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -28,6 +29,10 @@ import vazkii.psi.api.spell.SpellCastEvent;
 import vazkii.psi.common.core.handler.PlayerData;
 import vazkii.psi.common.core.handler.PlayerDataHandler;
 import vazkii.psi.common.platform.PsiPlayerDataSync;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Behaviour of the special CAD components.
@@ -216,8 +221,20 @@ public final class ComponentEvents {
         }
     }
 
+    /** Psi each hurt player had before Psi (or another mod) took any for the damage; see {@link #onDamage}. */
+    private static final Map<UUID, Integer> PSI_BEFORE_DAMAGE = new ConcurrentHashMap<>();
+
+    /** Runs before Psi's own damage handler (also on LivingDamageEvent.Pre) takes Psi away. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void beforeDamage(LivingDamageEvent.Pre event) {
+        if (event.getEntity() instanceof Player player && !player.level().isClientSide()) {
+            PSI_BEFORE_DAMAGE.put(player.getUUID(), PlayerDataHandler.get(player).availablePsi);
+        }
+    }
+
     @SubscribeEvent
     public static void onDamage(LivingDamageEvent.Post event) {
+        Integer psiBefore = event.getEntity() instanceof Player hurt ? PSI_BEFORE_DAMAGE.remove(hurt.getUUID()) : null;
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()
                 || event.getNewDamage() < 1) {
             return;
@@ -229,9 +246,9 @@ public final class ComponentEvents {
             data.regenCooldown = 20;
             save(player, data);
         } else if (has(cad, EnumCADComponent.BATTERY, ModItems.SHIELDED_BATTERY.get())) {
-            // Give back what Psi takes away when you are hurt
-            int psi = data.calculateDamageDeduction(event.getNewDamage());
-            int restored = Math.min(psi, data.getTotalPsi() - data.availablePsi);
+            // Give back the Psi that was actually lost to this hit. Measured rather than computed, so
+            // nothing is handed out when something else stops damage from taking Psi
+            int restored = psiBefore == null ? 0 : Math.min(psiBefore, data.getTotalPsi()) - data.availablePsi;
             if (restored > 0) {
                 data.availablePsi += restored;
                 save(player, data);
