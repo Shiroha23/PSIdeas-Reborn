@@ -1,5 +1,7 @@
 # PSIdeas Reborn
 
+English | [简体中文](README.zh-CN.md)
+
 A Minecraft **1.21.1 NeoForge** port of [Random PSIdeas](https://github.com/Kamefrede/psitestaddon) by Kamefrede and wiresegal, an add-on for Vazkii's [Psi](https://github.com/VazkiiMods/Psi).
 
 Requires NeoForge 21.1.207+ and Psi 1.21.1-110+ (with Patchouli). Mod id `rpsideas`.
