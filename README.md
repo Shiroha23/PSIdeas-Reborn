@@ -23,13 +23,18 @@ Requires NeoForge 21.1.207+ and Psi 1.21.1-110+ (with Patchouli). Mod id `rpside
 - Evaluate Comment uses EvalEx 3; bitwise operations are the functions `BITAND`, `BITOR`, `BITXOR`, `SHL`, `SHR`, `BITNOT`.
 - Psi now defines piece groups in data packs and a piece can only belong to one group, so pieces the original put into Psi's groups live in this mod's own groups.
 - Magazines and the Inline Caster are loaded in Psi's CAD Assembler; the keypad changes its digit with use / sneak-use.
-- Not ported: the Psi elytra and bracelet CAD (commented out in the original), the psi dampener (never registered), Botania compat (see below).
+- Not ported: the Psi elytra and bracelet CAD (commented out in the original), the psi dampener (never registered).
+- The Botania integration targets [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived), the unofficial NeoForge port. Psi no longer has "trick enabler" components, so the mana tricks check for the Blaster CAD themselves when cast. The Psi-coloured mana burst entity is not ported; bursts take the CAD colour when the lens has none.
 
 ### Integrations
 
 - **Patchouli**: a "PSIdeas Reborn" category in Psi's Encyclopaedia Psionica, one entry per spell piece group plus item entries (English and Simplified Chinese).
 - **JEI**: crafting recipes show up automatically; the special recipes (magazine, colorizers, Flow upgrade, battlecaster) have no dedicated JEI pages yet.
-- **Botania**: not ported yet. Botania for 1.21.1 only has snapshot builds so far.
+- **Botania** (optional, needs [Botania Revived](https://www.curseforge.com/minecraft/mc-mods/botania-revived) 2.0.4+; with official Botania builds the integration stays off):
+  - The Blaster CAD Assembly: a CAD built with it holds a Mana Blaster lens and a Lens Clip.
+  - The Mana Manipulation pieces: Trick: Form Burst, and the Wild, Canopy, Covering and Gathering pulses. They draw mana from your inventory.
+  - Two brews: Eidos Distortion and Cognitive Acceleration.
+  - A manual entry.
 
 ## Configuration
 
@@ -45,7 +50,7 @@ Requires JDK 21.
 ./gradlew runClient           # dev client, with JEI and Jade loaded
 ./gradlew runData             # regenerate src/generated/resources
 ./gradlew test                # unit tests
-./gradlew runGameTestServer   # headless in-game tests (src/gametest)
+./gradlew runGameTestServer   # headless in-game tests (src/gametest); add -PnoBotania to run without Botania
 ./gradlew runVisualTest       # screenshots items, blocks and book pages to runs/visual/screenshots
 scripts/mp-test.sh            # dedicated server + a client that joins and plays through the mod (bash)
 ```
@@ -61,7 +66,7 @@ GitHub Actions (`.github/workflows`):
 - **CI** runs on every push and pull request. It builds, runs the unit tests and GameTests, and checks the jar has no test code. It also runs the multiplayer and visual tests on a virtual display. The jars, test results and screenshots are uploaded as artifacts.
 - **Release** runs when a `v*` tag matching `mod_version` is pushed. It builds, tests, and attaches the jars to that GitHub Release, creating it if needed with the notes from `docs/release-notes/<tag>.md`. Versions with a `-` become pre-releases.
 
-Psi 1.21.1-110 comes from the Modrinth Maven (`maven.modrinth:psi:1.21.1-110-neoforge`), Patchouli and JEI from the BlameJared Maven.
+Psi 1.21.1-110 comes from the Modrinth Maven (`maven.modrinth:psi:1.21.1-110-neoforge`), Patchouli and JEI from the BlameJared Maven, Botania Revived from CurseMaven. The dev runs use NeoForge 21.1.257 (Botania Revived needs 21.1.240+); the mod itself still works on 21.1.207+.
 
 ## License
 

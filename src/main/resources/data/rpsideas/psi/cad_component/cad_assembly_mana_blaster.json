@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:botania"
+    }
+  ],
+  "type": "assembly",
+  "model": "rpsideas:item/cad_blaster",
+  "stats": {
+    "efficiency": 80,
+    "potency": 250
+  }
+}

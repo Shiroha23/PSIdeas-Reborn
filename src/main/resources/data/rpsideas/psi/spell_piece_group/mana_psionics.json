@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:botania"
+    }
+  ],
+  "main": "rpsideas:make_mana_burst",
+  "pieces": [
+    "rpsideas:drum_of_the_wild",
+    "rpsideas:drum_of_the_canopy",
+    "rpsideas:horn_of_the_covering",
+    "rpsideas:drum_of_the_gathering"
+  ]
+}

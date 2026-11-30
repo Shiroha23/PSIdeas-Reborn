@@ -40,6 +40,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import io.github.shiroha23.rpsideas.compat.Compat;
 import net.neoforged.neoforge.common.NeoForge;
 import vazkii.patchouli.api.PatchouliAPI;
 import vazkii.psi.common.core.handler.PlayerDataHandler;
@@ -111,11 +112,24 @@ public final class VisualTestHarness {
             mc.options.fov().set(70);
             server(mc, (s, p) -> setCuffed(p, false));
         }));
+        boolean botania = Compat.botania();
+        if (botania) {
+            // The Blaster CAD (with a Lens Clip) held in first person
+            steps.add(new Step(t += 5, mc -> server(mc, (s, p) -> {
+                p.getInventory().setItem(0, BotaniaVisual.blasterCad(p.serverLevel()));
+                p.getInventory().selected = 0;
+            })));
+            steps.add(new Step(t += 20, mc -> shot(mc, "blaster_cad")));
+        }
         // psi:basics/tutorial_3 is Psi's own spell piece spotlight, as a reference for ours
-        String[][] pages = {{"psi:basics/tutorial_3", "2"},
+        List<String[]> pages = new ArrayList<>(List.of(new String[][] {{"psi:basics/tutorial_3", "2"},
                 {"components", "0"}, {"gear", "0"}, {"storage", "0"}, {"radix_numerics", "0"},
                 {"radix_numerics", "6"}, {"string_operations", "0"}, {"redstone_conjuration", "3"},
-        };
+        }));
+        if (botania) {
+            pages.add(new String[] {"mana_psionics", "0"});
+            pages.add(new String[] {"mana_psionics", "1"});
+        }
         for (String[] page : pages) {
             ResourceLocation entry = page[0].contains(":") ? ResourceLocation.parse(page[0])
                     : ResourceLocation.fromNamespaceAndPath("psi", "rpsideas/" + page[0]);
@@ -134,8 +148,9 @@ public final class VisualTestHarness {
         Minecraft mc = Minecraft.getInstance();
         // Safety net: never leave a dev client hanging around
         if (++globalTicks > TIMEOUT_TICKS) {
+            // Fail the Gradle task (mc.stop() would exit with 0 and look like a pass)
             RPSIdeas.LOGGER.error("[visual test] timed out on screen {}", lastScreen);
-            mc.stop();
+            Runtime.getRuntime().halt(1);
             return;
         }
         String screen = mc.screen == null ? "none" : mc.screen.getClass().getName();

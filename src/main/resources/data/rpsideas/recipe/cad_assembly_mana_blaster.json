@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "rpsideas:botania"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MPS",
+    "L  "
+  ],
+  "key": {
+    "M": {
+      "item": "botania:rune_mana"
+    },
+    "P": {
+      "item": "psi:psigem"
+    },
+    "S": {
+      "item": "botania:redstone_spreader"
+    },
+    "L": {
+      "tag": "c:ingots/manasteel"
+    }
+  },
+  "result": {
+    "id": "rpsideas:cad_assembly_mana_blaster",
+    "count": 1
+  }
+}

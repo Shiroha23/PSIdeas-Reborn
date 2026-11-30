@@ -1,5 +1,7 @@
 package io.github.shiroha23.rpsideas;
 
+import io.github.shiroha23.rpsideas.compat.Compat;
+import io.github.shiroha23.rpsideas.compat.botania.BotaniaCompat;
 import com.mojang.logging.LogUtils;
 import io.github.shiroha23.rpsideas.config.FeatureCondition;
 import io.github.shiroha23.rpsideas.config.RPSConfig;
@@ -34,6 +36,9 @@ public final class RPSIdeas {
         ModEffects.register(modBus);
         ModSpellPieces.init();
         ModRegistries.register(modBus);
+        if (Compat.botania()) {
+            BotaniaCompat.init(modBus);
+        }
         FeatureCondition.CONDITIONS.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, RPSConfig.SERVER_SPEC);
         container.registerConfig(ModConfig.Type.STARTUP, RPSConfig.STARTUP_SPEC);

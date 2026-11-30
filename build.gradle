@@ -32,6 +32,7 @@ sourceSets {
 configurations {
     runtimeClasspath.extendsFrom localRuntime
     gametestImplementation.extendsFrom implementation
+    gametestCompileOnly.extendsFrom compileOnly
     gametestRuntimeClasspath.extendsFrom runtimeClasspath
 }
 
@@ -54,6 +55,18 @@ repositories {
             includeGroup 'vazkii.patchouli'
             includeGroup 'mezz.jei'
             includeGroup 'net.mezzdev.config'
+        }
+    }
+    // Botania Revived (unofficial NeoForge port of Botania) is only published on CurseForge
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'CurseMaven'
+                url = 'https://cursemaven.com'
+            }
+        }
+        filter {
+            includeGroup 'curse.maven'
         }
     }
 }
@@ -156,6 +169,13 @@ dependencies {
         }
     }
     additionalRuntimeClasspath "com.ezylang:EvalEx:${evalex_version}"
+
+    // Optional Botania integration, built against Botania Revived. Loaded in the dev runs unless
+    // -PnoBotania is given, to check the mod also works without it.
+    compileOnly "curse.maven:botania-revived-${botania_revived_project}:${botania_revived_file}"
+    if (!project.hasProperty('noBotania')) {
+        localRuntime "curse.maven:botania-revived-${botania_revived_project}:${botania_revived_file}"
+    }
 
     // Only in the dev runs, for checking recipes and in-world info
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"

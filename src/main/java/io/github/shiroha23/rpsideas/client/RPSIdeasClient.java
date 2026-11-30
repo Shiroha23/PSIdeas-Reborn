@@ -1,6 +1,8 @@
 package io.github.shiroha23.rpsideas.client;
 
 import io.github.shiroha23.rpsideas.RPSIdeas;
+import io.github.shiroha23.rpsideas.compat.Compat;
+import io.github.shiroha23.rpsideas.compat.botania.BotaniaCompatClient;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.neoforged.api.distmarker.Dist;
@@ -45,6 +47,9 @@ public final class RPSIdeasClient {
         modBus.addListener(RPSIdeasClient::registerItemColors);
         modBus.addListener(RPSIdeasClient::clientSetup);
         modBus.addListener(CuffLayer::addLayers);
+        if (Compat.botania()) {
+            BotaniaCompatClient.init(modBus);
+        }
     }
 
     /** Vanilla only adds the "cast" and "blocking" model predicates to its own rod and shield. */

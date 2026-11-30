@@ -3,6 +3,7 @@ package io.github.shiroha23.rpsideas.config;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import io.github.shiroha23.rpsideas.RPSIdeas;
+import io.github.shiroha23.rpsideas.compat.Compat;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -18,6 +19,8 @@ public record FeatureCondition(String feature) implements ICondition {
             DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, RPSIdeas.MOD_ID);
     public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<FeatureCondition>> TYPE =
             CONDITIONS.register("feature", () -> CODEC);
+    public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<Compat.BotaniaCondition>> BOTANIA =
+            CONDITIONS.register("botania", () -> Compat.BotaniaCondition.CODEC);
 
     @Override
     public boolean test(IContext context) {
