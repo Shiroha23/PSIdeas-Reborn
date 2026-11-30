@@ -13,7 +13,7 @@ Requires NeoForge 21.1.207+ and Psi 1.21.1-110+ (with Patchouli). Mod id `rpside
 | CAD components | Wide Band Socket, three cores, four special assemblies (cooldown, Toxic Psi / Intuition stacking), three batteries (unstable, twinflow, shielded), liquid, cyclic and creative colorizers. Stats are Psi `cad_component` data, like Psi's own parts. |
 | CAD Case | 16 colours. Holds a CAD and a socketable item, opens by sneak-use or redstone, keeps its contents when broken. |
 | Spell Magazine | A spare set of bullets sized by the socket it is built with. Load it in the CAD Assembler, sneak-use to swap with your CAD. |
-| Inline Caster, Keypad, Psi-Cuffs | A pocket bullet that casts with your CAD; a 0-9 digit for spells; cuffs that stop a player from casting until the named key is used. |
+| Inline Caster, Keypad, Psi-Cuffs | A pocket bullet that casts with your CAD; a 0-9 digit for spells; cuffs that stop a player from casting until the named key is used, drawn on their wrists with a glow in their CAD colour. |
 | Flow gear | Ebony and ivory tools (pickaxe, shovel, axe, sword, hoe, shears, rod) and exosuits, made from Psi's psimetal gear while keeping its bullets; psimetal hoe, shears, fishing rod and shield; Biotic Sensor; Integrated Battlecaster. |
 | Gauss Rifle | Fires disruptive pulses using Psi or Gauss Rounds. |
 
@@ -24,7 +24,6 @@ Requires NeoForge 21.1.207+ and Psi 1.21.1-110+ (with Patchouli). Mod id `rpside
 - Psi now defines piece groups in data packs and a piece can only belong to one group, so pieces the original put into Psi's groups live in this mod's own groups.
 - Magazines and the Inline Caster are loaded in Psi's CAD Assembler; the keypad changes its digit with use / sneak-use.
 - Not ported: the Psi elytra and bracelet CAD (commented out in the original), the psi dampener (never registered), Botania compat (see below).
-- Not done yet: cuffs are not rendered on players.
 
 ### Integrations
 

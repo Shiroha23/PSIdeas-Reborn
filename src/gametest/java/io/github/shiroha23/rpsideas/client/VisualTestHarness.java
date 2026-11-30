@@ -4,8 +4,10 @@ import io.github.shiroha23.rpsideas.RPSIdeas;
 import io.github.shiroha23.rpsideas.block.CadCaseBlock;
 import io.github.shiroha23.rpsideas.block.entity.CadCaseBlockEntity;
 import io.github.shiroha23.rpsideas.block.entity.ConjuredBlockEntity;
+import io.github.shiroha23.rpsideas.item.RPSTools;
 import io.github.shiroha23.rpsideas.registry.ModBlocks;
 import io.github.shiroha23.rpsideas.registry.ModItems;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
@@ -40,6 +42,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import vazkii.patchouli.api.PatchouliAPI;
+import vazkii.psi.common.core.handler.PlayerDataHandler;
 import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.base.ModCADComponents;
 
@@ -91,6 +94,22 @@ public final class VisualTestHarness {
         steps.add(new Step(t += 5, mc -> {
             mc.setScreen(null);
             server(mc, (s, p) -> p.setGameMode(GameType.CREATIVE));
+        }));
+        // Psi-Cuffs drawn on the player, seen from the front
+        steps.add(new Step(t += 5, mc -> server(mc, (s, p) -> {
+            setCuffed(p, true);
+            p.getInventory().selected = 0;
+            p.teleportTo(p.serverLevel(), base.getX() + 4.5, base.getY(), base.getZ() - 1.5, 90, 0);
+        })));
+        steps.add(new Step(t += 10, mc -> {
+            mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            mc.options.fov().set(40);
+        }));
+        steps.add(new Step(t += 20, mc -> shot(mc, "cuffs")));
+        steps.add(new Step(t += 5, mc -> {
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.fov().set(70);
+            server(mc, (s, p) -> setCuffed(p, false));
         }));
         // psi:basics/tutorial_3 is Psi's own spell piece spotlight, as a reference for ours
         String[][] pages = {{"psi:basics/tutorial_3", "2"},
@@ -196,6 +215,18 @@ public final class VisualTestHarness {
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
         float pitch = (float) Math.toDegrees(-Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
         p.teleportTo(p.serverLevel(), eye.x, eye.y - p.getEyeHeight(), eye.z, yaw, pitch);
+    }
+
+    private static void setCuffed(ServerPlayer player, boolean cuffed) {
+        var custom = PlayerDataHandler.get(player).getCustomData();
+        if (cuffed) {
+            custom.putBoolean(RPSTools.TAG_CUFFED, true);
+            custom.putString(RPSTools.TAG_CUFF_KEY, "visual test");
+        } else {
+            custom.remove(RPSTools.TAG_CUFFED);
+            custom.remove(RPSTools.TAG_CUFF_KEY);
+        }
+        RPSTools.syncCuffs(player);
     }
 
     private static void shot(Minecraft mc, String name) {

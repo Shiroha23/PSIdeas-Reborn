@@ -3,6 +3,7 @@ package io.github.shiroha23.rpsideas.network;
 import io.github.shiroha23.rpsideas.RPSIdeas;
 import io.github.shiroha23.rpsideas.client.ClientPayloads;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -12,6 +13,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+import java.util.UUID;
 
 /** Packets sent from the server to clients. */
 @EventBusSubscriber(modid = RPSIdeas.MOD_ID)
@@ -26,6 +29,8 @@ public final class ModNetwork {
         PayloadRegistrar registrar = event.registrar(VERSION);
         registrar.playToClient(Silence.TYPE, Silence.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> ClientPayloads.handleSilence(payload)));
+        registrar.playToClient(CuffSync.TYPE, CuffSync.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientPayloads.handleCuffSync(payload)));
         registrar.playToClient(Clairvoyance.TYPE, Clairvoyance.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> ClientPayloads.handleClairvoyance(payload)));
     }
@@ -43,6 +48,21 @@ public final class ModNetwork {
                 ByteBufCodecs.FLOAT, Silence::volume,
                 ByteBufCodecs.VAR_LONG, Silence::expiresAt,
                 Silence::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Whether the player {@code player} wears Psi-Cuffs, so clients can draw them. */
+    public record CuffSync(UUID player, boolean cuffed) implements CustomPacketPayload {
+
+        public static final Type<CuffSync> TYPE = new Type<>(RPSIdeas.id("cuff_sync"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, CuffSync> STREAM_CODEC = StreamCodec.composite(
+                UUIDUtil.STREAM_CODEC, CuffSync::player,
+                ByteBufCodecs.BOOL, CuffSync::cuffed,
+                CuffSync::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {

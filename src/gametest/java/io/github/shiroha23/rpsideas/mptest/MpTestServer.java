@@ -140,6 +140,7 @@ public final class MpTestServer {
                     data.getCustomData().putBoolean(RPSTools.TAG_CUFFED, true);
                     data.getCustomData().putString(RPSTools.TAG_CUFF_KEY, KEY_NAME);
                     sync(player, data);
+                    RPSTools.syncCuffs(player);
                     reply(source, action, "DONE");
                 }
                 case "cuffed" -> {

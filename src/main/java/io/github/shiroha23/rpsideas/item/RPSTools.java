@@ -1,5 +1,6 @@
 package io.github.shiroha23.rpsideas.item;
 
+import io.github.shiroha23.rpsideas.network.ModNetwork;
 import io.github.shiroha23.rpsideas.registry.ModDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.nbt.CompoundTag;
+import net.neoforged.neoforge.network.PacketDistributor;
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.capability.PsiCapabilities;
@@ -40,6 +42,14 @@ public final class RPSTools {
             CompoundTag tag = new CompoundTag();
             data.writeToNBT(tag);
             PsiPlayerDataSync.sendFull(serverPlayer, tag);
+        }
+    }
+
+    /** Tells the player and everyone who can see them whether they wear cuffs (to draw them). */
+    public static void syncCuffs(Player player) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            PacketDistributor.sendToPlayersTrackingEntityAndSelf(serverPlayer,
+                    new ModNetwork.CuffSync(serverPlayer.getUUID(), isCuffed(serverPlayer)));
         }
     }
 
@@ -147,6 +157,7 @@ public final class RPSTools {
             data.getCustomData().putBoolean(TAG_CUFFED, true);
             data.getCustomData().putString(TAG_CUFF_KEY, key);
             sync(targetPlayer, data);
+            syncCuffs(targetPlayer);
             stack.shrink(1);
             return InteractionResult.CONSUME;
         }
@@ -198,6 +209,7 @@ public final class RPSTools {
             data.getCustomData().remove(TAG_CUFFED);
             data.getCustomData().remove(TAG_CUFF_KEY);
             sync(cuffed, data);
+            syncCuffs(cuffed);
             return true;
         }
 

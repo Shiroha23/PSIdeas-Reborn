@@ -14,6 +14,10 @@ public final class ClientPayloads {
         SilenceClient.add(payload);
     }
 
+    public static void handleCuffSync(ModNetwork.CuffSync payload) {
+        CuffLayer.setCuffed(payload.player(), payload.cuffed());
+    }
+
     public static void handleClairvoyance(ModNetwork.Clairvoyance payload) {
         ClairvoyanceClient.start(payload.ticks(), payload.offset());
     }

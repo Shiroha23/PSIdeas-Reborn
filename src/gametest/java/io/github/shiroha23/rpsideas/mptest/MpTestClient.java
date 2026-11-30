@@ -2,6 +2,7 @@ package io.github.shiroha23.rpsideas.mptest;
 
 import io.github.shiroha23.rpsideas.RPSIdeas;
 import io.github.shiroha23.rpsideas.block.CadCaseBlock;
+import io.github.shiroha23.rpsideas.client.CuffLayer;
 import io.github.shiroha23.rpsideas.config.RPSConfig;
 import io.github.shiroha23.rpsideas.item.RPSTools;
 import io.github.shiroha23.rpsideas.registry.ModBlocks;
@@ -174,7 +175,10 @@ public final class MpTestClient {
             command("home 180");
             command("cuff");
         });
-        step(10, () -> result("cuffed_client", RPSTools.isCuffed(mc().player), "client sees cuffed"));
+        step(10, () -> {
+            result("cuffed_client", RPSTools.isCuffed(mc().player), "client sees cuffed");
+            result("cuffs_drawn", CuffLayer.isCuffed(mc().player.getUUID()), "render layer told about the cuffs");
+        });
         step(0, () -> select(MpTestServer.SLOT_CASTER));
         step(60, MpTestClient::use);
         step(20, () -> {
@@ -187,6 +191,7 @@ public final class MpTestClient {
         step(10, () -> {
             sneak(false);
             result("uncuffed_client", !RPSTools.isCuffed(mc().player), "client sees cuffed " + RPSTools.isCuffed(mc().player));
+            result("cuffs_not_drawn", !CuffLayer.isCuffed(mc().player.getUUID()), "render layer told the cuffs are off");
             command("cuffed false");
         });
         step(10, () -> expectPass("cuffed_false"));

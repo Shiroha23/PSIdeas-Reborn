@@ -44,6 +44,7 @@ public final class RPSIdeasClient {
         modBus.addListener(RPSIdeasClient::registerRenderers);
         modBus.addListener(RPSIdeasClient::registerItemColors);
         modBus.addListener(RPSIdeasClient::clientSetup);
+        modBus.addListener(CuffLayer::addLayers);
     }
 
     /** Vanilla only adds the "cast" and "blocking" model predicates to its own rod and shield. */
