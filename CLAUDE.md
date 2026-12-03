@@ -19,7 +19,7 @@
 - Psi pieces: `ModSpellPieces` (groups are datapack JSON). CAD component stats: `data/rpsideas/psi/cad_component`. Psi events: `PsiEvents.register`.
 - Data component values must be immutable (e.g. `ItemContainerContents`, not `ItemStack`).
 - Botania code stays in `compat/botania`, gated by `Compat.botania()`. Its data uses the `rpsideas:botania` condition.
-- zh_cn uses Psi's terms: 启动式:/运算符:/选择符: (ASCII colon), 施术者, 魔法式, Psi能量, 矢量. No spaces between CJK and Latin text.
+- zh_cn uses Psi's terms: 启动式:/运算符:/选择符: (ASCII colon), 施术者, 魔法式, Psi能量, 矢量. No spaces between CJK and Latin text in lang files; Chinese docs (README.zh-CN.md, release notes) do put a space between them.
 - Book pages: `assets/psi/patchouli_books/encyclopaedia_psionica/en_us/entries/rpsideas`, with `"flag": "mod:rpsideas"` (`mod:botania` for Botania pages).
 
 ## Releases
