@@ -26,9 +26,3 @@
 - Bump `mod_version`, write `docs/release-notes/v<version>.md` (English, then Chinese), commit, push `main`, then push tag `v<version>`.
 - `release.yml` builds and publishes the jars. A version with `-` becomes a pre-release.
 - CI skips commits that only touch docs (`**.md`, `docs/**`, `LICENSE*`).
-
-## Working rules
-- Ask before pushing, tagging or publishing, unless the user's current message says to.
-- Compatibility issues with other mods: test with them temporarily, then commit only the fix and a neutral test. No build options or docs for other mods.
-- Propose a new session for a new, independent task, instead of growing this one.
-- Keep README.md and README.zh-CN.md in sync.
