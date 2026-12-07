@@ -255,7 +255,10 @@ public final class VisualTestHarness {
         player.setGameMode(GameType.CREATIVE);
         level.setDayTime(6000);
         level.setWeatherParameters(6000, 0, false, false);
-        base = player.blockPosition();
+        // A fixed spot (spawn x/z, y 150) so every run builds in the same place: the player's saved
+        // position moves between runs (the cuffs shot moves them), which used to drift the showcase
+        BlockPos spawn = level.getSharedSpawnPos();
+        base = new BlockPos(spawn.getX(), 150, spawn.getZ());
 
         // Clear a room and lay a floor
         for (BlockPos pos : BlockPos.betweenClosed(base.offset(-8, 0, -4), base.offset(8, 6, 10))) {
